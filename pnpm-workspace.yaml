@@ -52,7 +52,7 @@ overrides:
   # GHSA-cgcv-2gqp-q4jf: qs.stringify DoS on null entries in comma-format arrays.
   # GHSA-x5fp-wj9c-mxmx (array-limit bypass) and GHSA-4mjr-xmp4-gh2g (isBuffer DoS)
   # both need 6.16.0 — 6.15.4 was never published. CVE-2026-110816 needs 6.16.1.
-  "qs@>=6.11.1 <6.16.1": "6.16.1"
+  "qs@>=6.11.1 <6.16.1": "6.17.1"
   # CVE-2023-54404: zod (Fixed in 4.6.6). Covers @grafana/data's ^4.3.0 range.
   "@grafana/data>zod": "^4.6.6"
   # GHSA-qjx8-664m-686j: js-cookie prototype hijack in assign() (Fixed in 3.0.7).
