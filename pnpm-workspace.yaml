@@ -36,7 +36,7 @@ overrides:
   # glob.sync(), which 14 keeps; 14 also needs minimatch 11.
   "glob@>=9.0.0 <14.0.2": "14.0.6"
   # GHSA-5c6j-r48x-rmvq: serialize-javascript RCE via RegExp.flags (Fixed in 7.0.3)
-  "serialize-javascript@<7.0.3": "7.1.3"
+  "serialize-javascript@<7.0.3": "7.1.4"
   # CVE-2026-4800: lodash code injection via _template imports key names (Fixed in 4.18.0)
   "lodash@<4.18.0": "4.18.1"
   # GHSA-vqp6-rc3h-83cp: protocol-buffers-schema prototype pollution (Fixed in 3.6.1).
