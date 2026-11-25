@@ -8,6 +8,7 @@
 !.nvmrc
 !biome.json
 !CHANGELOG.md
+!docker-compose.yaml
 !jest-environment.cjs
 !jest-setup.js
 !jest.config.js

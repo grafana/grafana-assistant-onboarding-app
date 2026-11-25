@@ -1,0 +1,18 @@
+# Runs an empty Grafana with only this plugin, loaded from dist/.
+# The nightly image is the newest Grafana main build; 13.3 and earlier releases
+# don't render the onboarding's extension points.
+services:
+  grafana:
+    image: ${GRAFANA_IMAGE:-grafana/grafana}:${GRAFANA_VERSION:-nightly}
+    pull_policy: daily
+    ports:
+      - 3000:3000
+    volumes:
+      - ./dist:/var/lib/grafana/plugins/grafana-assistantonboarding-app:ro
+    environment:
+      # Development mode stops browsers caching the plugin, so a reload picks up a rebuild.
+      GF_DEFAULT_APP_MODE: development
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: grafana-assistantonboarding-app
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
