@@ -1,6 +1,7 @@
-import { AppPlugin, type AppRootProps } from '@grafana/data';
+import { AppPlugin } from '@grafana/data';
 import { config } from '@grafana/runtime';
 
+import { AssistantOnboardingPage } from './components/AssistantOnboardingPage/AssistantOnboardingPage';
 import { AssistantNavOnboarding } from './components/AssistantOnboardingOverview/AssistantNavOnboarding';
 import { AssistantOnboardingOverview } from './components/AssistantOnboardingOverview/AssistantOnboardingOverview';
 import { AssistantSidebarOnboarding } from './components/AssistantSidebarOnboarding/AssistantSidebarOnboarding';
@@ -10,9 +11,7 @@ import {
   ASSISTANT_ONBOARDING_PAGE_EXTENSION_POINT_ID,
 } from './components/AssistantOnboardingOverview/constants';
 
-const RootPage = (_props: AppRootProps) => null;
-
-export const plugin = new AppPlugin().setRootPage(RootPage);
+export const plugin = new AppPlugin().setRootPage(AssistantOnboardingPage);
 
 plugin.addComponent({
   targets: 'grafana/extension-sidebar/v0-alpha',

@@ -36,6 +36,9 @@
       "description": "Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate Grafana.",
       "heading": "Meet Grafana Assistant"
     },
+    "page": {
+      "title": "Grafana Assistant"
+    },
     "requirements": {
       "heading": "Requirements",
       "item-admin": "Organization administrator access for installation and Cloud connection",
