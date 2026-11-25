@@ -10,7 +10,19 @@ It provides:
 - A component for the `grafana/assistant-onboarding/plugin-overview/v1` extension point, which Grafana renders on the Assistant plugin's overview page.
 - A component for the `grafana/assistant-onboarding/page/v1` extension point: the full-page onboarding that Grafana shows on the **Assistant** page.
 
-The plugin is frontend only and needs Grafana 13.2.0 or later. The overview and the Assistant page render from the first Grafana release that defines their extension points.
+The plugin is frontend only and needs Grafana 13.2.0 or later. The overview and the Assistant page need Grafana 13.4.0 or later, which defines their extension points. Until 13.4.0 is released, Grafana's nightly build has them.
+
+## Run Grafana with the plugin
+
+`docker-compose.yaml` starts an empty Grafana with only this plugin installed, using the `nightly` image that Grafana builds from its main branch each weekday. Build the plugin, start Grafana, and open <http://localhost:3000>:
+
+```sh
+pnpm install
+pnpm run build
+docker compose up
+```
+
+You're signed in as an anonymous admin, and Grafana doesn't preinstall any other plugins. Keep `pnpm run dev` running to rebuild the plugin as you change it, and reload the page to see the changes. To run another Grafana version, set `GRAFANA_VERSION` to its image tag, and set `GRAFANA_IMAGE` to use another image, for example, `grafana/grafana-enterprise`.
 
 ## Develop
 
@@ -23,17 +35,6 @@ pnpm run typecheck
 pnpm run lint
 pnpm run test
 pnpm run build      # production build in dist/
-```
-
-To try the plugin, run Grafana with `dist/` mounted as the plugin and nothing else preinstalled:
-
-```sh
-docker run --rm -p 3000:3000 \
-  -v "$PWD/dist:/var/lib/grafana/plugins/grafana-assistantonboarding-app:ro" \
-  -e GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=grafana-assistantonboarding-app \
-  -e GF_PLUGINS_PREINSTALL_DISABLED=true \
-  -e GF_FEATURE_TOGGLES_ENABLE=extensionSidebar \
-  grafana/grafana-enterprise:latest
 ```
 
 ## Release
