@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
   "type": "app",
   "name": "Grafana Assistant Onboarding",
-  "id": "grafana-assistant-onboarding-app",
+  "id": "grafana-assistantonboarding-app",
   "preload": true,
   "autoEnabled": true,
   "info": {

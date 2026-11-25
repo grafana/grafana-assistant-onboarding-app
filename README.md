@@ -1,6 +1,6 @@
 # Grafana Assistant Onboarding
 
-Grafana Assistant Onboarding (`grafana-assistant-onboarding-app`) is a small app plugin that Grafana preinstalls. It introduces [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/) on instances that don't have the Assistant plugin yet.
+Grafana Assistant Onboarding (`grafana-assistantonboarding-app`) is a small app plugin that Grafana preinstalls. It introduces [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/) on instances that don't have the Assistant plugin yet.
 
 ![The Assistant page in Grafana without the Assistant plugin: Meet Grafana Assistant, with three setup steps and what the free plan includes](docs/onboarding-page.png)
 
@@ -29,8 +29,8 @@ To try the plugin, run Grafana with `dist/` mounted as the plugin and nothing el
 
 ```sh
 docker run --rm -p 3000:3000 \
-  -v "$PWD/dist:/var/lib/grafana/plugins/grafana-assistant-onboarding-app:ro" \
-  -e GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=grafana-assistant-onboarding-app \
+  -v "$PWD/dist:/var/lib/grafana/plugins/grafana-assistantonboarding-app:ro" \
+  -e GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=grafana-assistantonboarding-app \
   -e GF_PLUGINS_PREINSTALL_DISABLED=true \
   -e GF_FEATURE_TOGGLES_ENABLE=extensionSidebar \
   grafana/grafana-enterprise:latest
