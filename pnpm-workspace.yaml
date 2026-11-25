@@ -75,7 +75,7 @@ overrides:
   "dompurify@<3.4.12": "3.4.17"
   # react-redux@9.2.0 lost provenance attestation that earlier versions had, which
   # trips trustPolicy: no-downgrade. 9.3.0 restored provenance.
-  "react-redux@9.2.0": "9.3.0"
+  "react-redux@9.2.0": "9.3.1"
   # semver 6.3.1 (latest 6.x, declared by @babel/core) lacks provenance; trustPolicy:
   # no-downgrade rejects it. 7.x is API-compatible with the public surface babel uses.
   "semver@6.3.1": "7.8.1"
