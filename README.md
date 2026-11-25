@@ -1,16 +1,16 @@
 # Grafana Assistant Onboarding
 
-Grafana Assistant Onboarding (`grafana-assistant-onboarding-app`) is a small app plugin that Grafana preinstalls. It introduces [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/) on instances that don't have the Assistant plugin yet.
+Grafana Assistant Onboarding (`grafana-assistantonboarding-app`) is a small app plugin that Grafana preinstalls. It introduces [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/) on instances that don't have the Assistant plugin yet.
 
 ![The Assistant page in Grafana without the Assistant plugin: Meet Grafana Assistant, with three setup steps and what the free plan includes](docs/onboarding-page.png)
 
 It provides:
 
 - An entry in Grafana's extension sidebar (`grafana/extension-sidebar/v0-alpha`) that explains the Assistant. The entry only shows when the Assistant plugin isn't installed.
-- The exposed component `grafana-assistant-onboarding-app/plugin-overview/v1`, which Grafana renders on the Assistant plugin's overview page.
-- The exposed component `grafana-assistant-onboarding-app/nav-onboarding/v1`, a full-page onboarding flow.
+- A component for the `grafana/assistant-onboarding/plugin-overview/v1` extension point, which Grafana renders on the Assistant plugin's overview page.
+- A component for the `grafana/assistant-onboarding/page/v1` extension point: the full-page onboarding that Grafana shows on the **Assistant** page.
 
-The plugin is frontend only and needs Grafana 13.2.0 or later.
+The plugin is frontend only and needs Grafana 13.2.0 or later. The overview and the Assistant page render from the first Grafana release that defines their extension points.
 
 ## Develop
 
@@ -29,8 +29,8 @@ To try the plugin, run Grafana with `dist/` mounted as the plugin and nothing el
 
 ```sh
 docker run --rm -p 3000:3000 \
-  -v "$PWD/dist:/var/lib/grafana/plugins/grafana-assistant-onboarding-app:ro" \
-  -e GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=grafana-assistant-onboarding-app \
+  -v "$PWD/dist:/var/lib/grafana/plugins/grafana-assistantonboarding-app:ro" \
+  -e GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=grafana-assistantonboarding-app \
   -e GF_PLUGINS_PREINSTALL_DISABLED=true \
   -e GF_FEATURE_TOGGLES_ENABLE=extensionSidebar \
   grafana/grafana-enterprise:latest

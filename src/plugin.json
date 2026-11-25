@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
   "type": "app",
   "name": "Grafana Assistant Onboarding",
-  "id": "grafana-assistant-onboarding-app",
+  "id": "grafana-assistantonboarding-app",
   "preload": true,
   "autoEnabled": true,
   "info": {
@@ -30,7 +30,7 @@
     ]
   },
   "dependencies": {
-    "grafanaDependency": ">=13.2.0",
+    "grafanaDependency": ">=13.2.0-0",
     "plugins": [],
     "extensions": {
       "exposedComponents": ["grafana-assistant-app/connect/v1"]
@@ -42,6 +42,16 @@
         "targets": ["grafana/extension-sidebar/v0-alpha"],
         "title": "Grafana Assistant",
         "description": "Learn about Grafana Assistant"
+      },
+      {
+        "targets": ["grafana/assistant-onboarding/plugin-overview/v1"],
+        "title": "Grafana Assistant onboarding overview",
+        "description": "Renders the Grafana Assistant plugin overview onboarding flow"
+      },
+      {
+        "targets": ["grafana/assistant-onboarding/page/v1"],
+        "title": "Grafana Assistant navigation onboarding",
+        "description": "Renders the full-page Grafana Assistant onboarding flow"
       }
     ],
     "addedLinks": [
@@ -49,18 +59,6 @@
         "targets": ["grafana/extension-sidebar/v0-alpha"],
         "title": "Grafana Assistant",
         "description": "Learn about Grafana Assistant"
-      }
-    ],
-    "exposedComponents": [
-      {
-        "id": "grafana-assistant-onboarding-app/plugin-overview/v1",
-        "title": "Grafana Assistant onboarding overview",
-        "description": "Renders the Grafana Assistant plugin overview onboarding flow"
-      },
-      {
-        "id": "grafana-assistant-onboarding-app/nav-onboarding/v1",
-        "title": "Grafana Assistant navigation onboarding",
-        "description": "Renders the full-page Grafana Assistant onboarding flow"
       }
     ]
   }

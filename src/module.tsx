@@ -6,8 +6,8 @@ import { AssistantOnboardingOverview } from './components/AssistantOnboardingOve
 import { AssistantSidebarOnboarding } from './components/AssistantSidebarOnboarding/AssistantSidebarOnboarding';
 import {
   ASSISTANT_PLUGIN_ID,
-  ASSISTANT_ONBOARDING_NAV_COMPONENT_ID,
-  ASSISTANT_ONBOARDING_OVERVIEW_COMPONENT_ID,
+  ASSISTANT_ONBOARDING_OVERVIEW_EXTENSION_POINT_ID,
+  ASSISTANT_ONBOARDING_PAGE_EXTENSION_POINT_ID,
 } from './components/AssistantOnboardingOverview/constants';
 
 const RootPage = (_props: AppRootProps) => null;
@@ -38,15 +38,15 @@ plugin.addLink({
   onClick: () => undefined,
 });
 
-plugin.exposeComponent({
-  id: ASSISTANT_ONBOARDING_OVERVIEW_COMPONENT_ID,
+plugin.addComponent({
+  targets: ASSISTANT_ONBOARDING_OVERVIEW_EXTENSION_POINT_ID,
   title: 'Grafana Assistant onboarding overview',
   description: 'Renders the Grafana Assistant plugin overview onboarding flow',
   component: AssistantOnboardingOverview,
 });
 
-plugin.exposeComponent({
-  id: ASSISTANT_ONBOARDING_NAV_COMPONENT_ID,
+plugin.addComponent({
+  targets: ASSISTANT_ONBOARDING_PAGE_EXTENSION_POINT_ID,
   title: 'Grafana Assistant navigation onboarding',
   description: 'Renders the full-page Grafana Assistant onboarding flow',
   component: AssistantNavOnboarding,
