@@ -7,10 +7,10 @@ Grafana Assistant Onboarding (`grafana-assistant-onboarding-app`) is a small app
 It provides:
 
 - An entry in Grafana's extension sidebar (`grafana/extension-sidebar/v0-alpha`) that explains the Assistant. The entry only shows when the Assistant plugin isn't installed.
-- The exposed component `grafana-assistant-onboarding-app/plugin-overview/v1`, which Grafana renders on the Assistant plugin's overview page.
-- The exposed component `grafana-assistant-onboarding-app/nav-onboarding/v1`, a full-page onboarding flow.
+- A component for the `grafana/assistant-onboarding/plugin-overview/v1` extension point, which Grafana renders on the Assistant plugin's overview page.
+- A component for the `grafana/assistant-onboarding/page/v1` extension point: the full-page onboarding that Grafana shows on the **Assistant** page.
 
-The plugin is frontend only and needs Grafana 13.2.0 or later.
+The plugin is frontend only and needs Grafana 13.2.0 or later. The overview and the Assistant page render from the first Grafana release that defines their extension points.
 
 ## Develop
 
