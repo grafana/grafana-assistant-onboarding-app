@@ -78,7 +78,7 @@ overrides:
   "react-redux@9.2.0": "9.3.1"
   # semver 6.3.1 (latest 6.x, declared by @babel/core) lacks provenance; trustPolicy:
   # no-downgrade rejects it. 7.x is API-compatible with the public surface babel uses.
-  "semver@6.3.1": "7.8.1"
+  "semver@6.3.1": "7.8.6"
   # undici-types 6.21.0 (pulled by @types/node@20.19.x) lost provenance that
   # earlier 6.19.2 had; 6.28.0 restored attestation.
   "undici-types@6.21.0": "6.28.0"
