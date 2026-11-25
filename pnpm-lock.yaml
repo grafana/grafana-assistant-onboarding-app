@@ -6,7 +6,7 @@ settings:
 
 overrides:
   fast-uri@<3.1.8: 3.1.9
-  immutable@>=5.0.0 <5.1.8: 5.1.8
+  immutable@>=5.0.0 <5.1.8: 5.2.1
   minimatch@>=3.0.0 <3.1.4: 3.1.5
   minimatch@>=7.0.0 <11.0.1: 11.0.9
   glob@>=9.0.0 <14.0.2: 14.0.6
@@ -2847,8 +2847,8 @@ packages:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
     engines: {node: '>= 4'}
 
-  immutable@5.1.8:
-    resolution: {integrity: sha512-TM5YqrGeTsVIPPpILzeqZ8D2Zc2TvNgSDi88zPF2a4cyqQdWV/wVWBDRDbNzzrLeRWScrFcOX9lW2iX6GOtUDw==}
+  immutable@5.2.1:
+    resolution: {integrity: sha512-CgXNM1BhKqpMjFHTyqQSk09OWqzHNJ/U4BdeBgXoBdR2DdgBdOSv131cO1/YMgzopqnka3B/i949UaMLEKUxOA==}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -3685,7 +3685,7 @@ packages:
   react-immutable-proptypes@2.2.0:
     resolution: {integrity: sha512-Vf4gBsePlwdGvSZoLSBfd4HAP93HDauMY4fDjXhreg/vg6F3Fj/MXDNyTbltPC/xZKmZc+cjLu3598DdYK6sgQ==}
     peerDependencies:
-      immutable: 5.1.8
+      immutable: 5.2.1
 
   react-inlinesvg@4.6.0:
     resolution: {integrity: sha512-Y+cyg6G1v0wDfpRajVNLdGtkuC8ls6tLQpCP13ddh80u1MyorRkPmbtnIFQdi2Wz2OklESC1eaiukTKEEMFxbQ==}
@@ -3959,13 +3959,13 @@ packages:
   slate-plain-serializer@0.7.13:
     resolution: {integrity: sha512-TtrlaslxQBEMV0LYdf3s7VAbTxRPe1xaW10WNNGAzGA855/0RhkaHjKkQiRjHv5rvbRleVf7Nxr9fH+4uErfxQ==}
     peerDependencies:
-      immutable: 5.1.8
+      immutable: 5.2.1
       slate: '>=0.46.0 <0.50.0'
 
   slate-prop-types@0.5.44:
     resolution: {integrity: sha512-JS0iW7uaciE/W3ADuzeN1HOnSjncQhHPXJ65nZNQzB0DF7mXVmbwQKI6cmCo/xKni7XRJT0JbWSpXFhEdPiBUA==}
     peerDependencies:
-      immutable: 5.1.8
+      immutable: 5.2.1
       slate: '>=0.32.0 <0.50.0'
 
   slate-react-placeholder@0.2.9:
@@ -3978,7 +3978,7 @@ packages:
   slate-react@0.22.10:
     resolution: {integrity: sha512-B2Ms1u/REbdd8yKkOItKgrw/tX8klgz5l5x6PP86+oh/yqmB6EHe0QyrYlQ9fc3WBlJUVTOL+nyAP1KmlKj2/w==}
     peerDependencies:
-      immutable: 5.1.8
+      immutable: 5.2.1
       react: '>=16.6.0'
       react-dom: '>=16.6.0'
       slate: '>=0.47.0'
@@ -3986,7 +3986,7 @@ packages:
   slate@0.47.9:
     resolution: {integrity: sha512-EK4O6b7lGt+g5H9PGw9O5KCM4RrOvOgE9mPi3rzQ0zDRlgAb2ga4TdpS6XNQbrsJWsc8I1fjaSsUeCqCUhhi9A==}
     peerDependencies:
-      immutable: 5.1.8
+      immutable: 5.2.1
 
   source-map-js@1.2.2:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
@@ -5267,7 +5267,7 @@ snapshots:
       '@types/systemjs': 6.15.4
       fast-json-patch: 3.1.2
       history: 4.10.1
-      immutable: 5.1.8
+      immutable: 5.2.1
       lodash: 4.18.1
       lru-cache: 11.5.3
       react: 19.3.1
@@ -5338,7 +5338,7 @@ snapshots:
       date-fns: 4.4.0
       downshift: 9.5.0(react@19.3.1)
       hoist-non-react-statics: 3.3.2
-      immutable: 5.1.8
+      immutable: 5.2.1
       is-hotkey: 0.2.1
       jquery: 3.8.0
       lodash: 4.18.1
@@ -5364,9 +5364,9 @@ snapshots:
       react-use: 17.6.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-window: 1.8.11(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       rxjs: 7.8.2
-      slate: 0.47.9(immutable@5.1.8)
-      slate-plain-serializer: 0.7.13(immutable@5.1.8)(slate@0.47.9(immutable@5.1.8))
-      slate-react: 0.22.10(immutable@5.1.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.1.8))
+      slate: 0.47.9(immutable@5.2.1)
+      slate-plain-serializer: 0.7.13(immutable@5.2.1)(slate@0.47.9(immutable@5.2.1))
+      slate-react: 0.22.10(immutable@5.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.2.1))
       tinycolor2: 1.6.0
       uplot: 1.6.32
       uwrap: 0.1.2
@@ -7466,7 +7466,7 @@ snapshots:
 
   ignore@5.3.2: {}
 
-  immutable@5.1.8: {}
+  immutable@5.2.1: {}
 
   import-fresh@3.3.1:
     dependencies:
@@ -8392,9 +8392,9 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       typescript: 7.0.2
 
-  react-immutable-proptypes@2.2.0(immutable@5.1.8):
+  react-immutable-proptypes@2.2.0(immutable@5.2.1):
     dependencies:
-      immutable: 5.1.8
+      immutable: 5.2.1
       invariant: 2.2.4
 
   react-inlinesvg@4.6.0(react@19.3.1):
@@ -8673,10 +8673,10 @@ snapshots:
 
   slash@4.0.0: {}
 
-  slate-base64-serializer@0.2.115(slate@0.47.9(immutable@5.1.8)):
+  slate-base64-serializer@0.2.115(slate@0.47.9(immutable@5.2.1)):
     dependencies:
       isomorphic-base64: 1.0.2
-      slate: 0.47.9(immutable@5.1.8)
+      slate: 0.47.9(immutable@5.2.1)
 
   slate-dev-environment@0.2.5:
     dependencies:
@@ -8687,53 +8687,53 @@ snapshots:
       is-hotkey: 0.1.4
       slate-dev-environment: 0.2.5
 
-  slate-plain-serializer@0.7.13(immutable@5.1.8)(slate@0.47.9(immutable@5.1.8)):
+  slate-plain-serializer@0.7.13(immutable@5.2.1)(slate@0.47.9(immutable@5.2.1)):
     dependencies:
-      immutable: 5.1.8
-      slate: 0.47.9(immutable@5.1.8)
+      immutable: 5.2.1
+      slate: 0.47.9(immutable@5.2.1)
 
-  slate-prop-types@0.5.44(immutable@5.1.8)(slate@0.47.9(immutable@5.1.8)):
+  slate-prop-types@0.5.44(immutable@5.2.1)(slate@0.47.9(immutable@5.2.1)):
     dependencies:
-      immutable: 5.1.8
-      slate: 0.47.9(immutable@5.1.8)
+      immutable: 5.2.1
+      slate: 0.47.9(immutable@5.2.1)
 
-  slate-react-placeholder@0.2.9(react@19.3.1)(slate-react@0.22.10(immutable@5.1.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.1.8)))(slate@0.47.9(immutable@5.1.8)):
+  slate-react-placeholder@0.2.9(react@19.3.1)(slate-react@0.22.10(immutable@5.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.2.1)))(slate@0.47.9(immutable@5.2.1)):
     dependencies:
       react: 19.3.1
-      slate: 0.47.9(immutable@5.1.8)
-      slate-react: 0.22.10(immutable@5.1.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.1.8))
+      slate: 0.47.9(immutable@5.2.1)
+      slate-react: 0.22.10(immutable@5.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.2.1))
 
-  slate-react@0.22.10(immutable@5.1.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.1.8)):
+  slate-react@0.22.10(immutable@5.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.2.1)):
     dependencies:
       debug: 3.2.7
       get-window: 1.1.2
-      immutable: 5.1.8
+      immutable: 5.2.1
       is-window: 1.0.2
       lodash: 4.18.1
       memoize-one: 4.0.3
       prop-types: 15.8.1
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
-      react-immutable-proptypes: 2.2.0(immutable@5.1.8)
+      react-immutable-proptypes: 2.2.0(immutable@5.2.1)
       selection-is-backward: 1.0.0
-      slate: 0.47.9(immutable@5.1.8)
-      slate-base64-serializer: 0.2.115(slate@0.47.9(immutable@5.1.8))
+      slate: 0.47.9(immutable@5.2.1)
+      slate-base64-serializer: 0.2.115(slate@0.47.9(immutable@5.2.1))
       slate-dev-environment: 0.2.5
       slate-hotkeys: 0.2.11
-      slate-plain-serializer: 0.7.13(immutable@5.1.8)(slate@0.47.9(immutable@5.1.8))
-      slate-prop-types: 0.5.44(immutable@5.1.8)(slate@0.47.9(immutable@5.1.8))
-      slate-react-placeholder: 0.2.9(react@19.3.1)(slate-react@0.22.10(immutable@5.1.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.1.8)))(slate@0.47.9(immutable@5.1.8))
+      slate-plain-serializer: 0.7.13(immutable@5.2.1)(slate@0.47.9(immutable@5.2.1))
+      slate-prop-types: 0.5.44(immutable@5.2.1)(slate@0.47.9(immutable@5.2.1))
+      slate-react-placeholder: 0.2.9(react@19.3.1)(slate-react@0.22.10(immutable@5.2.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(slate@0.47.9(immutable@5.2.1)))(slate@0.47.9(immutable@5.2.1))
       tiny-invariant: 1.3.3
       tiny-warning: 0.0.3
     transitivePeerDependencies:
       - supports-color
 
-  slate@0.47.9(immutable@5.1.8):
+  slate@0.47.9(immutable@5.2.1):
     dependencies:
       debug: 3.2.7
       direction: 0.1.5
       esrever: 0.2.0
-      immutable: 5.1.8
+      immutable: 5.2.1
       is-plain-object: 2.0.4
       lodash: 4.18.1
       tiny-invariant: 1.3.3
