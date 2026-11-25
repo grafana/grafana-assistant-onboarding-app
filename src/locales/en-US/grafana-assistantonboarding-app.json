@@ -13,8 +13,8 @@
       "faq-non-admin-q": "Can non-admin users use it?",
       "faq-rbac-a": "Yes. The Assistant respects your existing role-based access control. Users only see resources they have access to.",
       "faq-rbac-q": "Does this work with RBAC?",
-      "faq-self-managed-a": "Yes. That's exactly what this setup flow is for.",
-      "faq-self-managed-q": "Is this available for self-managed Grafana?",
+      "faq-self-managed-a": "Yes. That's exactly what this setup flow is for. Grafana Assistant is provided through Grafana Cloud, but connected to your local instance",
+      "faq-self-managed-q": "Is this available for self-managed Grafana OSS?",
       "faq-third-parties-a": "No. Queries are processed by Grafana Labs infrastructure. All communication is encrypted in transit.",
       "faq-third-parties-q": "Is my data sent to third parties?",
       "heading": "What data does the Assistant access?",
@@ -22,7 +22,7 @@
     },
     "included-free": {
       "badge": "Included free",
-      "description": "Grafana Assistant is included in the Grafana Cloud forever free plan with generous limits so you can get started right away.",
+      "description": "Grafana Assistant is provided through Grafana Cloud - including the free forever plan with generous limits. Simply connect your OSS instance to a Grafana Cloud account and you can get started right away.",
       "heading": "Included free, no credit card required",
       "item-alerts": "Alert investigation and troubleshooting",
       "item-dashboards": "Dashboard creation and editing",
@@ -33,7 +33,7 @@
       "pricing": "Need more capacity or advanced plan features? <1>View pricing plans</1>"
     },
     "nav": {
-      "description": "Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate Grafana.",
+      "description": "Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate your OSS Grafana instance.",
       "heading": "Meet Grafana Assistant"
     },
     "requirements": {
@@ -81,7 +81,7 @@
       "label-complete": "Step {{number}}: complete"
     },
     "step1": {
-      "description": "You're already here! Click Install to add the Grafana Assistant plugin to your instance.",
+      "description": "Click Install to add the Grafana Assistant plugin to your instance.",
       "description-no-permission": "An administrator needs to install this plugin.",
       "install": "Install",
       "installing": "Installing...",

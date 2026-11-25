@@ -18,7 +18,8 @@ export function AssistantNavOnboarding(props: AssistantOverviewProps) {
         </Text>
         <Text color="secondary">
           <Trans i18nKey="assistant-onboarding.nav.description">
-            Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate Grafana.
+            Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate your OSS
+            Grafana instance.
           </Trans>
         </Text>
       </Stack>
