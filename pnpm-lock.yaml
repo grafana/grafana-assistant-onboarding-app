@@ -18,7 +18,7 @@ overrides:
   js-yaml@>=3.0.0 <3.15.2: 3.15.2
   qs@>=6.11.1 <6.16.1: 6.16.1
   '@grafana/data>zod': ^4.6.6
-  js-cookie@<3.0.7: 3.0.7
+  js-cookie@<3.0.7: 3.0.8
   brace-expansion@>=1.0.0 <1.1.21: 1.1.21
   source-map-js@>=1.0.0 <1.2.2: 1.2.2
   postcss-selector-parser@>=7.0.0 <7.1.6: 7.1.6
@@ -40,19 +40,19 @@ importers:
         version: 0.9.2
       '@grafana/assistant':
         specifier: 0.1.35
-        version: 0.1.35(@emotion/css@11.10.6)(@grafana/data@13.2.2(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/runtime@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/schema@13.2.2)(@grafana/ui@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(react@19.2.8)(rxjs@7.8.2)
+        version: 0.1.35(@emotion/css@11.10.6)(@grafana/data@13.2.2(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/runtime@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/schema@13.2.2)(@grafana/ui@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(react@19.2.8)(rxjs@7.8.2)
       '@grafana/data':
         specifier: 13.2.2
-        version: 13.2.2(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+        version: 13.2.2(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@grafana/i18n':
         specifier: 13.2.2
         version: 13.2.2(eslint@10.15.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@grafana/runtime':
         specifier: 13.2.2
-        version: 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+        version: 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@grafana/ui':
         specifier: 13.2.2
-        version: 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+        version: 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       react:
         specifier: 19.2.8
         version: 19.2.8
@@ -1346,7 +1346,7 @@ packages:
     resolution: {integrity: sha512-aZXe1p7yn3AUzvP13P8mhR25hpYLJU9QhOMeUcVUx4krd0cdTI/g/ogJmVGvu93u+ST13SISC8/KaFPiodhVUw==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
-      js-cookie: 3.0.7
+      js-cookie: 3.0.8
       react: ^16.8 || ^17 || ^18 || ^19
       react-dom: ^16.8 || ^17 || ^18 || ^19
     peerDependenciesMeta:
@@ -3103,9 +3103,8 @@ packages:
   jquery@3.8.0:
     resolution: {integrity: sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==}
 
-  js-cookie@3.0.7:
-    resolution: {integrity: sha512-z/wZZgDrkNV1eA0ULjM/F9/50Ya8fbzgKneSpoPsXSGd0KnpdtHfOZWK+GcwLk+EZbS4F9RBhU+K2RgzuDaItw==}
-    engines: {node: '>=20'}
+  js-cookie@3.0.8:
+    resolution: {integrity: sha512-yeJd4aNAdYZQjaon2bpD/Gb0B/omw7HQOsynXXcOiWVCacbBcPlgn8S/d1X6blFSaHao7ozqtW7NZW19xpCtIw==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -5166,25 +5165,25 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@grafana/assistant@0.1.35(@emotion/css@11.10.6)(@grafana/data@13.2.2(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/runtime@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/schema@13.2.2)(@grafana/ui@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(react@19.2.8)(rxjs@7.8.2)':
+  '@grafana/assistant@0.1.35(@emotion/css@11.10.6)(@grafana/data@13.2.2(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/runtime@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(@grafana/schema@13.2.2)(@grafana/ui@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2))(react@19.2.8)(rxjs@7.8.2)':
     dependencies:
       '@emotion/css': 11.10.6
-      '@grafana/data': 13.2.2(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
-      '@grafana/runtime': 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+      '@grafana/data': 13.2.2(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+      '@grafana/runtime': 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@grafana/schema': 13.2.2
-      '@grafana/ui': 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+      '@grafana/ui': 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       json-schema-to-ts: 3.1.1
       react: 19.2.8
       rxjs: 7.8.2
       zod: 4.6.7
 
-  '@grafana/data@13.2.2(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)':
+  '@grafana/data@13.2.2(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)':
     dependencies:
       '@braintree/sanitize-url': 7.1.2
       '@grafana/i18n': 13.2.2(eslint@10.15.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@grafana/schema': 13.2.2
       '@leeoniya/ufuzzy': 1.0.19
-      '@react-hookz/web': 25.3.0(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@react-hookz/web': 25.3.0(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@types/d3-interpolate': 3.0.4
       '@types/string-hash': 1.1.3
       '@types/systemjs': 6.15.4
@@ -5258,13 +5257,13 @@ snapshots:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
 
-  '@grafana/runtime@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)':
+  '@grafana/runtime@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)':
     dependencies:
-      '@grafana/data': 13.2.2(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+      '@grafana/data': 13.2.2(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@grafana/e2e-selectors': 13.2.2
       '@grafana/faro-web-sdk': 2.14.0
       '@grafana/schema': 13.2.2
-      '@grafana/ui': 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+      '@grafana/ui': 13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@openfeature/core': 1.12.0
       '@openfeature/localstorage-provider': 0.1.2(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))
       '@openfeature/ofrep-web-provider': 0.4.3(@openfeature/core@1.12.0)(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))
@@ -5299,7 +5298,7 @@ snapshots:
 
   '@grafana/tsconfig@2.2.0': {}
 
-  '@grafana/ui@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)':
+  '@grafana/ui@13.2.2(@babel/runtime@8.1.3)(@codemirror/lint@6.9.8)(@codemirror/search@6.7.2)(@codemirror/theme-one-dark@6.1.3)(@types/react@19.3.0)(codemirror@6.0.2)(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)':
     dependencies:
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/lang-go': 6.0.1
@@ -5317,7 +5316,7 @@ snapshots:
       '@emotion/react': 11.14.0(@types/react@19.3.0)(react@19.2.8)
       '@emotion/serialize': 1.3.3
       '@floating-ui/react': 0.27.20(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@grafana/data': 13.2.2(eslint@10.15.0)(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
+      '@grafana/data': 13.2.2(eslint@10.15.0)(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
       '@grafana/e2e-selectors': 13.2.2
       '@grafana/faro-web-sdk': 2.14.0
       '@grafana/i18n': 13.2.2(eslint@10.15.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@7.0.2)
@@ -6019,13 +6018,13 @@ snapshots:
       react-aria: 3.53.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react-dom: 19.2.8(react@19.2.8)
 
-  '@react-hookz/web@25.3.0(js-cookie@3.0.7)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@react-hookz/web@25.3.0(js-cookie@3.0.8)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@ver0/deep-equal': 2.1.2
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
     optionalDependencies:
-      js-cookie: 3.0.7
+      js-cookie: 3.0.8
 
   '@react-types/shared@3.37.0(react@19.2.8)':
     dependencies:
@@ -7902,7 +7901,7 @@ snapshots:
 
   jquery@3.8.0: {}
 
-  js-cookie@3.0.7: {}
+  js-cookie@3.0.8: {}
 
   js-tokens@4.0.0: {}
 
@@ -8524,7 +8523,7 @@ snapshots:
       copy-to-clipboard: 3.3.3
       fast-deep-equal: 3.1.3
       fast-shallow-equal: 1.0.0
-      js-cookie: 3.0.7
+      js-cookie: 3.0.8
       nano-css: 5.6.2(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
