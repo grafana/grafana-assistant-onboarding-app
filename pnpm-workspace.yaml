@@ -24,7 +24,7 @@ overrides:
   # GHSA-qw65-cvwx-89v3, GHSA-58mr-gqgx-xq4g fixed in 3.1.7, GHSA-hrr3-gc8f-f4qj fixed in 3.1.8.
   "fast-uri@<3.1.8": "3.1.9"
   # CVE-2026-59879, CVE-2026-59880: immutable trie overflow / hash-collision DoS (Fixed in 5.1.8 for 5.x).
-  "immutable@>=5.0.0 <5.1.8": "5.1.8"
+  "immutable@>=5.0.0 <5.1.8": "5.2.1"
   # CVE-2026-26996, CVE-2026-27903, CVE-2026-27904: minimatch ReDoS
   "minimatch@>=3.0.0 <3.1.4": "3.1.5"
   # CVE-2026-118764: minimatch globparts amplification DoS (Fixed in 11.0.1; 7.x-10.x
