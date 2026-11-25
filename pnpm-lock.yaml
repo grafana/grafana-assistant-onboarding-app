@@ -26,7 +26,7 @@ overrides:
   dompurify@<3.4.12: 3.5.0
   react-redux@9.2.0: 9.3.1
   semver@6.3.1: 7.8.6
-  undici-types@6.21.0: 6.28.0
+  undici-types@6.21.0: 6.29.1
 
 importers:
 
@@ -4271,8 +4271,8 @@ packages:
     resolution: {integrity: sha512-LbBDqdIC5s8iROCUjMbW1f5dJQTEFB1+KO9ogbvlb3nm9n4YHa5p4KTvFPWvh2Hs8gZMBuiB1/8+pdfe/tDPug==}
     hasBin: true
 
-  undici-types@6.28.0:
-    resolution: {integrity: sha512-FnO9H9rmJvJbP5Mwy0XICbDezlIKf6WYRkDMCm8uukbHlKWMzmD5jodVA7F1k+TrAiZhWieDcoFayjVN5mnGUg==}
+  undici-types@6.29.1:
+    resolution: {integrity: sha512-8ewZRMhr1pEZVOUITV/cBrtH8iz6juS76jNqam5zXA1LQuTjM5CcidoAEIp8u+3OJc7EWKfMhW7CBD2xJJVh4A==}
 
   undici-types@8.13.1:
     resolution: {integrity: sha512-wEtfquPVc1e9umZh73XVwnPauVuGQp20M/u/4ENuWMRkZ8NZx0ut6q3HLLdMUb9awNlxxHcsaGVhaerZu/2SSw==}
@@ -6220,7 +6220,7 @@ snapshots:
 
   '@types/node@20.19.43':
     dependencies:
-      undici-types: 6.28.0
+      undici-types: 6.29.1
 
   '@types/parse-json@4.0.2': {}
 
@@ -8979,7 +8979,7 @@ snapshots:
 
   ua-parser-js@1.0.41: {}
 
-  undici-types@6.28.0: {}
+  undici-types@6.29.1: {}
 
   undici-types@8.13.1: {}
 
