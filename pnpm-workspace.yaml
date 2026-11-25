@@ -30,7 +30,7 @@ overrides:
   # CVE-2026-118764: minimatch globparts amplification DoS (Fixed in 11.0.1; 7.x-10.x
   # have no patched release). typescript-eslint and test-exclude still declare ^10.
   # They call only minimatch() and Minimatch#match(), which 11 keeps.
-  "minimatch@>=7.0.0 <11.0.1": "11.0.8"
+  "minimatch@>=7.0.0 <11.0.1": "11.0.9"
   # CVE-2026-118773: glob AbortSignal cancellation bypass (Fixed in 14.0.2; 9.x-13.x have
   # no patched release). jest 30 and test-exclude still declare ^13 / ^10. They call only
   # glob.sync(), which 14 keeps; 14 also needs minimatch 11.
