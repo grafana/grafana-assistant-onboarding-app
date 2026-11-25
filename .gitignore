@@ -1,0 +1,32 @@
+# Ignore everything by default, then allow the files this repository tracks.
+*
+!*/
+!.github/**
+!src/**
+!.gitignore
+!.nvmrc
+!biome.json
+!CHANGELOG.md
+!jest-environment.cjs
+!jest-setup.js
+!jest.config.js
+!LICENSE
+!NOTICE
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!README.md
+!tsconfig.json
+!webpack.config.ts
+
+# Never track these, even inside allowed directories.
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store

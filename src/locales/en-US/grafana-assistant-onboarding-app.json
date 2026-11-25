@@ -1,0 +1,110 @@
+{
+  "assistant-onboarding": {
+    "capabilities": {
+      "heading": "What Grafana Assistant can do",
+      "item-analysis": "Data analysis and querying: Ask about performance, launch investigations, correlate metrics, logs, traces, profiles, and SQL data.",
+      "item-dashboards": "Dashboard management: Create dashboards or refine existing panels, layouts, and variables.",
+      "item-knowledge": "Knowledge and best practices: Get Grafana guidance and observability strategies in context.",
+      "item-navigation": "Navigation and discovery: Find dashboards, data sources, and tools without leaving the conversation.",
+      "item-queries": "Query assistance: Build and refine PromQL, LogQL, TraceQL, SQL, and k6 queries with validation."
+    },
+    "data-access": {
+      "faq-non-admin-a": "Yes, once an admin has installed the plugin and connected to Cloud, any user in the org can use the Assistant based on their existing permissions.",
+      "faq-non-admin-q": "Can non-admin users use it?",
+      "faq-rbac-a": "Yes. The Assistant respects your existing role-based access control. Users only see resources they have access to.",
+      "faq-rbac-q": "Does this work with RBAC?",
+      "faq-self-managed-a": "Yes. That's exactly what this setup flow is for.",
+      "faq-self-managed-q": "Is this available for self-managed Grafana?",
+      "faq-third-parties-a": "No. Queries are processed by Grafana Labs infrastructure. All communication is encrypted in transit.",
+      "faq-third-parties-q": "Is my data sent to third parties?",
+      "heading": "What data does the Assistant access?",
+      "intro": "The Assistant reads <strong>metadata and schema only</strong>: dashboard names, panel titles, data source types, and metric/label names. It never reads your actual metric data or query results."
+    },
+    "included-free": {
+      "badge": "Included free",
+      "description": "Grafana Assistant is included in the Grafana Cloud forever free plan with generous limits so you can get started right away.",
+      "heading": "Included free, no credit card required",
+      "item-alerts": "Alert investigation and troubleshooting",
+      "item-dashboards": "Dashboard creation and editing",
+      "item-navigation": "Navigation and discovery assistance",
+      "item-nl": "Natural language to PromQL, LogQL, TraceQL, and SQL",
+      "item-team": "Free access for your team on Grafana Cloud",
+      "item-usage": "Generous usage for getting started",
+      "pricing": "Need more capacity or advanced plan features? <1>View pricing plans</1>"
+    },
+    "nav": {
+      "description": "Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate Grafana.",
+      "heading": "Meet Grafana Assistant"
+    },
+    "requirements": {
+      "heading": "Requirements",
+      "item-admin": "Organization administrator access for installation and Cloud connection",
+      "item-cloud": "A Grafana Cloud account, with free tier available",
+      "item-version": "Grafana 13.0.0 or later"
+    },
+    "sidebar": {
+      "blog": {
+        "description": "Explore real-world examples and best practices",
+        "title": "Blog & use cases"
+      },
+      "composer": {
+        "placeholder": "Ask me to do something, use @ to add context"
+      },
+      "conversation-title": "Grafana Assistant",
+      "documentation": {
+        "description": "Learn how Assistant works and what it can do",
+        "title": "Documentation"
+      },
+      "footer": {
+        "description": "This view shows where Assistant will appear. Install Assistant to enable AI-powered help.",
+        "enable": "Install Assistant",
+        "learn-more": "Learn more",
+        "title": "View-only placeholder"
+      },
+      "hint": {
+        "description": "Installation and connection require Grafana administrator permissions.",
+        "title": "Assistant is not enabled here yet."
+      },
+      "introduction": "I can help you understand telemetry, write queries, build dashboards, and investigate incidents—without leaving Grafana. Here are a few ways to see me in action:",
+      "label": "About Grafana Assistant",
+      "mode": "Assistant",
+      "question": "What can Grafana Assistant help me with?",
+      "resources-label": "Grafana Assistant resources",
+      "title": "Grafana Assistant",
+      "video": {
+        "description": "Watch queries, dashboards, and investigations in action",
+        "title": "Video demo"
+      }
+    },
+    "step-card": {
+      "label": "Step {{number}}",
+      "label-complete": "Step {{number}}: complete"
+    },
+    "step1": {
+      "description": "You're already here! Click Install to add the Grafana Assistant plugin to your instance.",
+      "description-no-permission": "An administrator needs to install this plugin.",
+      "install": "Install",
+      "installing": "Installing...",
+      "title": "Install the plugin"
+    },
+    "step2": {
+      "connect": "Connect",
+      "description": "Sign in or create a free Grafana Cloud account to enable AI-powered assistance.",
+      "title": "Connect to Grafana Cloud"
+    },
+    "step3": {
+      "description": "Click the Assistant icon in the sidebar. Ask about your data sources, build queries, or create dashboards.",
+      "open": "Open Assistant",
+      "title": "Start a conversation"
+    },
+    "steps-heading": "Set up in 3 steps",
+    "steps-label": "Setup steps",
+    "try-asking": {
+      "heading": "Try asking:",
+      "query-cpu": "Show me CPU usage across my hosts",
+      "query-dashboard": "Create a dashboard for my database",
+      "query-datasources": "What data sources do I have?",
+      "query-promql": "Help me write a PromQL query for error rate"
+    }
+  }
+}

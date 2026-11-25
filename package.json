@@ -1,0 +1,75 @@
+{
+  "name": "@grafana/assistant-onboarding-plugin",
+  "version": "2.1.19",
+  "private": true,
+  "description": "Lightweight onboarding components for Grafana Assistant.",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/grafana/grafana-assistant-onboarding-app.git"
+  },
+  "author": "Grafana Labs",
+  "packageManager": "pnpm@11.11.0+sha512.4463f65fd80ed80d69bc1d4bf163ee94f605c7380fc318bb5b2ebe15f8cd12d49c51a4d59e951b401e764d3b6ca751cbf51bc50ed7001a6bcb4935e684c34882",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "warn"
+    }
+  },
+  "scripts": {
+    "build": "webpack -c webpack.config.ts --env production",
+    "dev": "webpack -c webpack.config.ts --env development --watch",
+    "lint": "biome check .",
+    "test": "jest",
+    "test:ci": "jest --passWithNoTests --maxWorkers 4",
+    "typecheck": "tsc --noEmit",
+    "lint:fix": "biome check --write ."
+  },
+  "dependencies": {
+    "@emotion/css": "11.10.6",
+    "@emotion/hash": "0.9.2",
+    "@grafana/assistant": "0.1.35",
+    "@grafana/data": "13.2.2",
+    "@grafana/i18n": "13.2.2",
+    "@grafana/runtime": "13.2.2",
+    "@grafana/ui": "13.2.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@grafana/tsconfig": "^2.2.0",
+    "@jest/environment-jsdom-abstract": "30.5.2",
+    "@swc/jest": "^0.2.26",
+    "@swc/plugin-emotion": "^15.0.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.19.10",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@typescript/typescript6": "6.0.2",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.7.3",
+    "esbuild": "0.28.2",
+    "esbuild-register": "3.6.0",
+    "fork-ts-checker-webpack-plugin": "^8.0.0",
+    "identity-obj-proxy": "3.0.0",
+    "imports-loader": "^5.0.0",
+    "jest": "30.5.2",
+    "jsdom": "30.1.3",
+    "style-loader": "3.3.4",
+    "swc-loader": "^0.2.6",
+    "terser-webpack-plugin": "^5.3.10",
+    "tslib": "^2.8.1",
+    "typescript": "^7.0.2",
+    "webpack": "^5.111.1",
+    "webpack-cli": "^5.1.4",
+    "webpack-livereload-plugin": "^3.0.2",
+    "webpack-subresource-integrity": "^5.1.0",
+    "webpack-virtual-modules": "^0.6.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "extends": "@grafana/tsconfig",
+  "compilerOptions": {
+    "alwaysStrict": true,
+    "declaration": false,
+    "rootDir": "src",
+    "typeRoots": ["./node_modules/@types"],
+    "types": ["jest"],
+    "resolveJsonModule": true,
+    "paths": {
+      "*": ["./src/*"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
+    },
+    "lib": ["dom", "dom.iterable", "es2023"],
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx"
+  },
+  "include": ["src"]
+}

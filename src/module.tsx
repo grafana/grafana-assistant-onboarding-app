@@ -1,0 +1,53 @@
+import { AppPlugin, type AppRootProps } from '@grafana/data';
+import { config } from '@grafana/runtime';
+
+import { AssistantNavOnboarding } from './components/AssistantOnboardingOverview/AssistantNavOnboarding';
+import { AssistantOnboardingOverview } from './components/AssistantOnboardingOverview/AssistantOnboardingOverview';
+import { AssistantSidebarOnboarding } from './components/AssistantSidebarOnboarding/AssistantSidebarOnboarding';
+import {
+  ASSISTANT_PLUGIN_ID,
+  ASSISTANT_ONBOARDING_NAV_COMPONENT_ID,
+  ASSISTANT_ONBOARDING_OVERVIEW_COMPONENT_ID,
+} from './components/AssistantOnboardingOverview/constants';
+
+const RootPage = (_props: AppRootProps) => null;
+
+export const plugin = new AppPlugin().setRootPage(RootPage);
+
+plugin.addComponent({
+  targets: 'grafana/extension-sidebar/v0-alpha',
+  title: 'Grafana Assistant',
+  description: 'Learn about Grafana Assistant',
+  component: AssistantSidebarOnboarding,
+});
+
+plugin.addLink({
+  targets: 'grafana/extension-sidebar/v0-alpha',
+  title: 'Grafana Assistant',
+  description: 'Learn about Grafana Assistant',
+  configure: () => {
+    if (config.apps[ASSISTANT_PLUGIN_ID]) {
+      return undefined;
+    }
+
+    return {
+      title: 'Grafana Assistant',
+      description: 'Learn about Grafana Assistant',
+    };
+  },
+  onClick: () => undefined,
+});
+
+plugin.exposeComponent({
+  id: ASSISTANT_ONBOARDING_OVERVIEW_COMPONENT_ID,
+  title: 'Grafana Assistant onboarding overview',
+  description: 'Renders the Grafana Assistant plugin overview onboarding flow',
+  component: AssistantOnboardingOverview,
+});
+
+plugin.exposeComponent({
+  id: ASSISTANT_ONBOARDING_NAV_COMPONENT_ID,
+  title: 'Grafana Assistant navigation onboarding',
+  description: 'Renders the full-page Grafana Assistant onboarding flow',
+  component: AssistantNavOnboarding,
+});

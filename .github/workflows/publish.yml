@@ -1,0 +1,59 @@
+# Shared plugin workflows from plugin-ci-workflows. Inputs are documented in the workflow files:
+# https://github.com/grafana/plugin-ci-workflows/tree/main/.github/workflows
+
+name: Plugins - CD
+run-name: Deploy ${{ inputs.branch }} to ${{ inputs.environment }} by @${{ github.actor }}
+
+# Grafana core preinstalls this plugin, and gates that on the plugin being published
+# and signed in the catalog first. Publishing is manual because the plugin changes
+# rarely and its rollout is coordinated with a Grafana release.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch or tag to publish from. Can be used to deploy PRs to dev
+        default: main
+      environment:
+        description: Environment to publish to
+        required: true
+        type: choice
+        options:
+          - "dev"
+          - "ops"
+          - "prod"
+
+permissions: {}
+
+jobs:
+  cd:
+    name: CD
+    if: github.ref == 'refs/heads/main'
+    uses: grafana/plugin-ci-workflows/.github/workflows/cd.yml@ci-cd-workflows/v10.0.1
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      pull-requests: read
+    with:
+      branch: ${{ github.event.inputs.branch }}
+      environment: ${{ github.event.inputs.environment }}
+      prod-targets-all: false
+
+      # Only main or a version tag may go to prod.
+      # Anchored: the upstream default `main` is unanchored and matches any ref containing it.
+      release-reference-regex: ^(main|v[0-9]+[.][0-9]+[.][0-9]+)$
+
+      # The plugin is documented in the Grafana Cloud docs; don't publish plugin docs separately.
+      disable-docs-publishing: true
+
+      # Frontend-only plugin: no backend, no E2E suite of its own.
+      run-playwright: false
+
+      # Preinstalled with Grafana OSS/Enterprise, so it must be visible on-prem (not Cloud-only).
+      scopes: universal
+
+      # Keep the preinstalled plugin out of the public catalog while allowing provisioning.
+      publish-to-catalog-as-pending: true
+
+      # The repository keeps no changelog yet, so a release would have no notes.
+      disable-github-release: true

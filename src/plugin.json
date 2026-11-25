@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "app",
+  "name": "Grafana Assistant Onboarding",
+  "id": "grafana-assistant-onboarding-app",
+  "preload": true,
+  "autoEnabled": true,
+  "info": {
+    "keywords": ["app", "assistant", "ai", "onboarding"],
+    "description": "Lightweight onboarding components for Grafana Assistant.",
+    "author": {
+      "name": "Grafana"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%",
+    "links": [
+      {
+        "name": "documentation",
+        "url": "https://grafana.com/docs/grafana-cloud/machine-learning/assistant/get-started/"
+      },
+      {
+        "name": "repository",
+        "url": "https://github.com/grafana/grafana-assistant-onboarding-app"
+      }
+    ]
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": [],
+    "extensions": {
+      "exposedComponents": ["grafana-assistant-app/connect/v1"]
+    }
+  },
+  "extensions": {
+    "addedComponents": [
+      {
+        "targets": ["grafana/extension-sidebar/v0-alpha"],
+        "title": "Grafana Assistant",
+        "description": "Learn about Grafana Assistant"
+      }
+    ],
+    "addedLinks": [
+      {
+        "targets": ["grafana/extension-sidebar/v0-alpha"],
+        "title": "Grafana Assistant",
+        "description": "Learn about Grafana Assistant"
+      }
+    ],
+    "exposedComponents": [
+      {
+        "id": "grafana-assistant-onboarding-app/plugin-overview/v1",
+        "title": "Grafana Assistant onboarding overview",
+        "description": "Renders the Grafana Assistant plugin overview onboarding flow"
+      },
+      {
+        "id": "grafana-assistant-onboarding-app/nav-onboarding/v1",
+        "title": "Grafana Assistant navigation onboarding",
+        "description": "Renders the full-page Grafana Assistant onboarding flow"
+      }
+    ]
+  }
+}
