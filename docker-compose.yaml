@@ -13,6 +13,6 @@ services:
       # Development mode stops browsers caching the plugin, so a reload picks up a rebuild.
       GF_DEFAULT_APP_MODE: development
       GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: grafana-assistantonboarding-app
-      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
-      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
