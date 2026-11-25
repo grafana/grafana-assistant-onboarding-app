@@ -2,6 +2,8 @@
 
 Grafana Assistant Onboarding (`grafana-assistant-onboarding-app`) is a small app plugin that Grafana preinstalls. It introduces [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/) on instances that don't have the Assistant plugin yet.
 
+![The Assistant page in Grafana without the Assistant plugin: Meet Grafana Assistant, with three setup steps and what the free plan includes](docs/onboarding-page.png)
+
 It provides:
 
 - An entry in Grafana's extension sidebar (`grafana/extension-sidebar/v0-alpha`) that explains the Assistant. The entry only shows when the Assistant plugin isn't installed.

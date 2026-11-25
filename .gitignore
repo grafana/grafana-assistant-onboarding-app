@@ -2,6 +2,7 @@
 *
 !*/
 !.github/**
+!docs/**
 !src/**
 !.gitignore
 !.nvmrc
