@@ -69,6 +69,8 @@ const defaultProps: AssistantOverviewProps = {
   onInstall: jest.fn(),
 };
 
+const InlineConnect = () => <button>Connect to Grafana Cloud</button>;
+
 function renderOverview(props: Partial<AssistantOverviewProps> = {}) {
   return render(<AssistantOnboardingOverview {...defaultProps} {...props} />);
 }
@@ -114,7 +116,6 @@ describe('AssistantOnboardingOverview', () => {
   });
 
   it('renders the exposed connection component when available', () => {
-    const InlineConnect = () => <button>Connect to Grafana Cloud</button>;
     mockUsePluginComponent.mockReturnValue({ component: InlineConnect, isLoading: false });
 
     renderOverview({ isInstalled: true });
