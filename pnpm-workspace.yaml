@@ -72,7 +72,7 @@ overrides:
   # mXSS via nesting), plus GHSA-c2j3-45gr-mqc4 (custom-element hook bypass).
   # All resolved by 3.4.12; covers indirect copies pulled in by @grafana/* packages.
   # GHSA-cg2g-xh64-v4q7, GHSA-mrv2-3pqr-j5jr, GHSA-c6gr-qvv4-5v3f: fixed in 3.4.17.
-  "dompurify@<3.4.12": "3.4.17"
+  "dompurify@<3.4.12": "3.5.0"
   # react-redux@9.2.0 lost provenance attestation that earlier versions had, which
   # trips trustPolicy: no-downgrade. 9.3.0 restored provenance.
   "react-redux@9.2.0": "9.3.1"
