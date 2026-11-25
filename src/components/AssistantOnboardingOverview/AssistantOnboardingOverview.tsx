@@ -64,7 +64,7 @@ export function AssistantOnboardingOverview(props: AssistantOverviewProps) {
                   )
                 : t(
                     'assistant-onboarding.step1.description',
-                    "You're already here! Click Install to add the Grafana Assistant plugin to your instance."
+                    'Click Install to add the Grafana Assistant plugin to your instance.'
                   )
             }
             state={getStepState(state, 1)}

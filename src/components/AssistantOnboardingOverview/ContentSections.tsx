@@ -32,8 +32,8 @@ function IncludedFreePanel() {
           </div>
           <Text color="secondary">
             <Trans i18nKey="assistant-onboarding.included-free.description">
-              Grafana Assistant is included in the Grafana Cloud forever free plan with generous limits so you can get
-              started right away.
+              Grafana Assistant is provided through Grafana Cloud - including the free forever plan with generous
+              limits. Simply connect your OSS instance to a Grafana Cloud account and you can get started right away.
             </Trans>
           </Text>
           <Stack direction="column" gap={1}>
@@ -98,10 +98,13 @@ function DataAccessSection() {
       ),
     },
     {
-      question: t('assistant-onboarding.data-access.faq-self-managed-q', 'Is this available for self-managed Grafana?'),
+      question: t(
+        'assistant-onboarding.data-access.faq-self-managed-q',
+        'Is this available for self-managed Grafana OSS?'
+      ),
       answer: t(
         'assistant-onboarding.data-access.faq-self-managed-a',
-        "Yes. That's exactly what this setup flow is for."
+        "Yes. That's exactly what this setup flow is for. Grafana Assistant is provided through Grafana Cloud, but connected to your local instance"
       ),
     },
   ];
