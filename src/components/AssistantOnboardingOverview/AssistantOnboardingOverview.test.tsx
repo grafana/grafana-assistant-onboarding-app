@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { PropsWithChildren } from 'react';
 
@@ -17,31 +17,9 @@ jest.mock('@grafana/runtime', () => ({
   usePluginComponent: jest.fn(),
 }));
 
+// The kit draws in the Grafana theme's mode; the components need nothing else from @grafana/ui.
 jest.mock('@grafana/ui', () => ({
-  Badge: ({ text }: { text: string }) => <span>{text}</span>,
-  Box: ({ children, 'aria-label': ariaLabel }: PropsWithChildren<{ 'aria-label'?: string }>) => (
-    <div aria-label={ariaLabel}>{children}</div>
-  ),
-  Button: ({ children, ...props }: PropsWithChildren) => <button {...props}>{children}</button>,
-  Icon: ({ name }: { name: string }) => <span aria-hidden="true">{name}</span>,
-  LinkButton: ({ children, href, ...props }: PropsWithChildren<{ href: string }>) => (
-    <a href={href} {...props}>
-      {children}
-    </a>
-  ),
-  Stack: ({ children }: PropsWithChildren) => <div>{children}</div>,
-  Text: ({ children, element: Element = 'span' }: PropsWithChildren<{ element?: 'h1' | 'h2' | 'h3' | 'span' }>) => (
-    <Element>{children}</Element>
-  ),
-  TextLink: ({ children, href }: PropsWithChildren<{ href: string }>) => <a href={href}>{children}</a>,
-  useStyles2: () => ({
-    container: 'container',
-    faqGrid: 'faqGrid',
-    numberBadge: 'numberBadge',
-    stepsGrid: 'stepsGrid',
-    tryQueriesGrid: 'tryQueriesGrid',
-    tryQueryButton: 'tryQueryButton',
-  }),
+  useTheme2: () => ({ isDark: true }),
 }));
 
 jest.mock('@grafana/i18n', () => ({
@@ -75,41 +53,78 @@ function renderOverview(props: Partial<AssistantOverviewProps> = {}) {
   return render(<AssistantOnboardingOverview {...defaultProps} {...props} />);
 }
 
-describe('AssistantOnboardingOverview', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    mockUsePluginComponent.mockReturnValue({ component: null, isLoading: false });
-    mockUseAssistant.mockReturnValue({
-      isLoading: false,
-      isAvailable: true,
-      openAssistant: mockOpenAssistant,
-      closeAssistant: jest.fn(),
-      toggleAssistant: jest.fn(),
-    });
-  });
+/** The setup step with this title, so a test reads one step's state, description and action together. */
+function getStep(title: string) {
+  const heading = screen.getByRole('heading', { name: title });
+  const step = heading.closest('li');
+  if (!step) {
+    throw new Error(`No step for ${title}`);
+  }
+  return within(step);
+}
 
-  it('shows the install action before the Assistant plugin is installed', async () => {
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockUsePluginComponent.mockReturnValue({ component: null, isLoading: false });
+  mockUseAssistant.mockReturnValue({
+    isLoading: false,
+    isAvailable: true,
+    openAssistant: mockOpenAssistant,
+    closeAssistant: jest.fn(),
+    toggleAssistant: jest.fn(),
+  });
+});
+
+describe('AssistantOnboardingOverview', () => {
+  it('asks the reader to install the plugin first', async () => {
     const user = userEvent.setup();
     const onInstall = jest.fn();
 
     renderOverview({ onInstall });
 
-    await user.click(screen.getByRole('button', { name: 'Install' }));
+    const install = getStep('Install the plugin');
+    expect(install.getByText('Your turn')).toBeInTheDocument();
+    await user.click(install.getByRole('button', { name: 'Install' }));
 
     expect(onInstall).toHaveBeenCalledTimes(1);
+    expect(getStep('Connect to Grafana Cloud').queryByRole('button')).not.toBeInTheDocument();
   });
 
-  it('hides the install action when the user cannot install plugins', () => {
+  it('takes no second click while the plugin installs', async () => {
+    const user = userEvent.setup();
+    const onInstall = jest.fn();
+
+    renderOverview({ onInstall, isInstalling: true });
+
+    const installing = screen.getByRole('button', { name: 'Installing…' });
+    expect(installing).toHaveAttribute('aria-busy', 'true');
+    await user.click(installing);
+
+    expect(onInstall).not.toHaveBeenCalled();
+  });
+
+  it('says an administrator installs the plugin when the reader cannot', () => {
     renderOverview({ canInstall: false });
 
+    const install = getStep('Install the plugin');
+    expect(install.getByText('Needs an admin')).toBeInTheDocument();
+    expect(install.getByText('An administrator needs to install this plugin.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Install' })).not.toBeInTheDocument();
-    expect(screen.getByText('An administrator needs to install this plugin.')).toBeInTheDocument();
+  });
+
+  it('shows the connection as checking while the plugin settings load', () => {
+    renderOverview({ isInstalled: true, isLoading: true });
+
+    expect(getStep('Install the plugin').getByText('Done')).toBeInTheDocument();
+    const connect = getStep('Connect to Grafana Cloud');
+    expect(connect.getByText('Checking')).toBeInTheDocument();
+    expect(connect.queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('links to the Connection settings tab', () => {
     renderOverview({ isInstalled: true });
 
-    expect(screen.getByRole('link', { name: 'Connect to Grafana Cloud' })).toHaveAttribute(
+    expect(getStep('Connect to Grafana Cloud').getByRole('link', { name: 'Connect to Grafana Cloud' })).toHaveAttribute(
       'href',
       '/plugins/grafana-assistant-app?page=connection'
     );
@@ -120,7 +135,9 @@ describe('AssistantOnboardingOverview', () => {
 
     renderOverview({ isInstalled: true });
 
-    expect(screen.getByRole('button', { name: 'Connect to Grafana Cloud' })).toBeInTheDocument();
+    const connect = getStep('Connect to Grafana Cloud');
+    expect(connect.getByRole('button', { name: 'Connect to Grafana Cloud' })).toBeInTheDocument();
+    expect(connect.queryByRole('link')).not.toBeInTheDocument();
   });
 
   it('opens Assistant from the connected state', async () => {
@@ -128,6 +145,7 @@ describe('AssistantOnboardingOverview', () => {
 
     renderOverview({ isInstalled: true, isConnected: true });
 
+    expect(getStep('Connect to Grafana Cloud').getByText('This instance is connected to Grafana Cloud.')).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Open Assistant' }));
 
     expect(mockOpenAssistant).toHaveBeenCalledWith({
@@ -148,25 +166,35 @@ describe('AssistantOnboardingOverview', () => {
       autoSend: true,
     });
   });
+
+  it('offers no prompts before the instance is connected', () => {
+    renderOverview({ isInstalled: true });
+
+    expect(screen.queryByRole('heading', { name: 'Try asking' })).not.toBeInTheDocument();
+  });
+
+  it('opens an answer about data access in place', async () => {
+    const user = userEvent.setup();
+
+    renderOverview();
+
+    const question = screen.getByRole('button', { name: 'Does this work with RBAC?' });
+    expect(question).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText(/respects your existing role-based access control/)).not.toBeVisible();
+
+    await user.click(question);
+
+    expect(question).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText(/respects your existing role-based access control/)).toBeVisible();
+  });
 });
 
 describe('AssistantNavOnboarding', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-    mockUsePluginComponent.mockReturnValue({ component: null, isLoading: false });
-    mockUseAssistant.mockReturnValue({
-      isLoading: false,
-      isAvailable: true,
-      openAssistant: mockOpenAssistant,
-      closeAssistant: jest.fn(),
-      toggleAssistant: jest.fn(),
-    });
-  });
-
-  it('renders the full-page introduction and setup flow', () => {
+  it('leads the Assistant page with its title and the setup steps', () => {
     render(<AssistantNavOnboarding {...defaultProps} />);
 
-    expect(screen.getByRole('heading', { name: 'Meet Grafana Assistant' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Meet Grafana Assistant' })).toBeInTheDocument();
+    expect(within(screen.getByRole('list', { name: 'Setup steps' })).getAllByRole('listitem')).toHaveLength(3);
     expect(screen.getByRole('button', { name: 'Install' })).toBeInTheDocument();
   });
 });
