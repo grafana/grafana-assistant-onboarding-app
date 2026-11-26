@@ -1,0 +1,22 @@
+# Local development tasks. `mise run start` builds the plugin, then runs the
+# webpack watcher and Grafana together; Ctrl+C stops both. `mise tasks` lists them all.
+
+[tasks."plugin:build"]
+description = "Build the plugin into dist/ once, in development mode"
+run = "pnpm exec webpack -c webpack.config.ts --env development"
+
+[tasks."plugin:watch"]
+description = "Rebuild dist/ on every change"
+# Grafana registers plugins only when it starts, so in `start` the first build
+# has to finish before Grafana boots.
+wait_for = ["plugin:build"]
+run = "pnpm run dev"
+
+[tasks.grafana]
+description = "Start Grafana with the plugin from dist/ on http://localhost:3000"
+depends = ["plugin:build"]
+run = "docker compose up"
+
+[tasks.start]
+description = "Build the plugin, then run the watcher and Grafana together"
+depends = ["plugin:watch", "grafana"]

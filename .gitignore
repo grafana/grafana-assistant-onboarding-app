@@ -13,6 +13,7 @@
 !jest-setup.js
 !jest.config.js
 !LICENSE
+!mise.toml
 !NOTICE
 !package.json
 !pnpm-lock.yaml
