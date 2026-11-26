@@ -2,7 +2,7 @@
 
 Grafana Assistant Onboarding (`grafana-assistantonboarding-app`) is a small app plugin that Grafana preinstalls. It introduces [Grafana Assistant](https://grafana.com/docs/grafana-cloud/machine-learning/assistant/) on instances that don't have the Assistant plugin yet.
 
-![The Assistant page in Grafana without the Assistant plugin: Meet Grafana Assistant, with three setup steps and what the free plan includes](docs/onboarding-page.png)
+![The Assistant page in Grafana without the Assistant plugin: a setup card titled Meet Grafana Assistant with its three steps, followed by what the Assistant can do](docs/onboarding-page.png)
 
 It provides:
 
@@ -38,6 +38,8 @@ pnpm run lint
 pnpm run test
 pnpm run build      # production build in dist/
 ```
+
+The UI is built from `src/kit`, a slice of the Grafana Assistant's design kit. Its [README](src/kit/README.md) lists the parts and the rules they follow.
 
 ## Release
 

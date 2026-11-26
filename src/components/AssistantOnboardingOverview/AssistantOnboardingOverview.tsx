@@ -1,11 +1,12 @@
 import { css } from '@emotion/css';
+import type { ReactNode } from 'react';
 
 import { useAssistant } from '@grafana/assistant';
-import type { GrafanaTheme2 } from '@grafana/data';
-import { t, Trans } from '@grafana/i18n';
+import { t } from '@grafana/i18n';
 import { usePluginComponent } from '@grafana/runtime';
-import { Button, LinkButton, Stack, Text, useStyles2 } from '@grafana/ui';
 
+import { Button } from '../../kit/button/Button';
+import { Download, Plug, Sparkles } from '../../vendored/icons';
 import { ContentSections } from './ContentSections';
 import {
   ASSISTANT_CONNECT_COMPONENT_ID,
@@ -13,134 +14,103 @@ import {
   type AssistantConnectComponentProps,
   type AssistantOpenOverrides,
   type AssistantOverviewProps,
-  type SetupState,
 } from './constants';
-import { StepCard, getStepState } from './StepCard';
+import { SetupCard } from './SetupCard';
+import { getSetupState, getStepStatuses, type StepId } from './setupState';
 import { TryAskingSection } from './TryAskingSection';
 
-function getSetupState({ isInstalled, isConnected, isLoading }: AssistantOverviewProps): SetupState {
-  if (!isInstalled) {
-    return 'not-installed';
-  }
-  if (isConnected) {
-    return 'connected';
-  }
-  if (isLoading) {
-    return 'loading';
-  }
-  return 'not-connected';
+const ASSISTANT_ORIGIN = 'grafana/plugins/admin/assistant-get-started';
+
+export interface OnboardingContentProps extends AssistantOverviewProps {
+  /** The setup card's heading and lead, which the Assistant page makes its page title. */
+  intro?: { title: string; description: string; headingLevel: 'h1' | 'h2' };
 }
 
-export function AssistantOnboardingOverview(props: AssistantOverviewProps) {
-  const styles = useStyles2(getStyles);
+/**
+ * The onboarding the Assistant plugin's overview shows before the plugin is set up: the setup card, prompts to try
+ * once it's connected, and what the reader might look at before deciding.
+ */
+export function AssistantOnboardingOverview({ intro, ...props }: OnboardingContentProps) {
   const { openAssistant } = useAssistant();
   const { component: AssistantConnect } =
     usePluginComponent<AssistantConnectComponentProps>(ASSISTANT_CONNECT_COMPONENT_ID);
-  const state = getSetupState(props);
-  const assistantAvailable = Boolean(openAssistant);
+  const setupState = getSetupState(props);
+  const statuses = getStepStatuses(setupState, props.canInstall);
+  const isAssistantAvailable = openAssistant !== undefined;
 
   const handleOpenAssistant = (overrides?: AssistantOpenOverrides) => {
-    openAssistant?.({
-      origin: 'grafana/plugins/admin/assistant-get-started',
-      ...overrides,
-    });
+    openAssistant?.({ origin: ASSISTANT_ORIGIN, ...overrides });
   };
 
+  const actions: Partial<Record<StepId, ReactNode>> = {};
+  if (statuses.install === 'yourTurn') {
+    actions.install = (
+      <Button
+        variant="primary"
+        icon={Download}
+        label={
+          props.isInstalling
+            ? t('assistant-onboarding.step1.installing', 'Installing…')
+            : t('assistant-onboarding.step1.install', 'Install')
+        }
+        isBusy={props.isInstalling}
+        onClick={props.onInstall}
+      />
+    );
+  }
+  if (statuses.connect === 'yourTurn') {
+    actions.connect = AssistantConnect ? (
+      <AssistantConnect onConnected={() => window.location.reload()} />
+    ) : (
+      <Button
+        variant="primary"
+        icon={Plug}
+        href={ASSISTANT_CONNECTION_URL}
+        label={t('assistant-onboarding.step2.connect', 'Connect to Grafana Cloud')}
+      />
+    );
+  }
+  if (statuses.converse === 'yourTurn') {
+    actions.converse = (
+      <Button
+        variant="primary"
+        icon={Sparkles}
+        label={t('assistant-onboarding.step3.open', 'Open Assistant')}
+        isDisabled={!isAssistantAvailable}
+        onClick={() => handleOpenAssistant()}
+      />
+    );
+  }
+
   return (
-    <div className={styles.container}>
-      <Stack direction="column" gap={2}>
-        <Text element="h2" variant="h4" weight="medium">
-          <Trans i18nKey="assistant-onboarding.steps-heading">Set up in 3 steps</Trans>
-        </Text>
-        <div className={styles.stepsGrid} aria-label={t('assistant-onboarding.steps-label', 'Setup steps')}>
-          <StepCard
-            number={1}
-            title={t('assistant-onboarding.step1.title', 'Install the plugin')}
-            description={
-              !props.canInstall && state === 'not-installed'
-                ? t(
-                    'assistant-onboarding.step1.description-no-permission',
-                    'An administrator needs to install this plugin.'
-                  )
-                : t(
-                    'assistant-onboarding.step1.description',
-                    'Click Install to add the Grafana Assistant plugin to your instance.'
-                  )
-            }
-            state={getStepState(state, 1)}
-            action={
-              state === 'not-installed' && props.canInstall ? (
-                <Button size="sm" onClick={props.onInstall} disabled={props.isInstalling}>
-                  {props.isInstalling
-                    ? t('assistant-onboarding.step1.installing', 'Installing...')
-                    : t('assistant-onboarding.step1.install', 'Install')}
-                </Button>
-              ) : undefined
-            }
-          />
-          <StepCard
-            number={2}
-            title={t('assistant-onboarding.step2.title', 'Connect to Grafana Cloud')}
-            description={t(
-              'assistant-onboarding.step2.description',
-              'Sign in or create a free Grafana Cloud account to enable AI-powered assistance.'
-            )}
-            state={getStepState(state, 2)}
-            action=/* biome-ignore-start lint/style/noNestedTernary: Existing nested ternary retained to keep this rollout small. */ {
-              getStepState(state, 2) === 'active' ? (
-                AssistantConnect ? (
-                  <AssistantConnect onConnected={() => window.location.reload()} />
-                ) : (
-                  <LinkButton size="sm" href={ASSISTANT_CONNECTION_URL}>
-                    <Trans i18nKey="assistant-onboarding.step2.connect">Connect to Grafana Cloud</Trans>
-                  </LinkButton>
-                )
-              ) : undefined
-            } /* biome-ignore-end lint/style/noNestedTernary: Existing nested ternary retained to keep this rollout small. */
-          />
-          <StepCard
-            number={3}
-            title={t('assistant-onboarding.step3.title', 'Start a conversation')}
-            description={t(
-              'assistant-onboarding.step3.description',
-              'Click the Assistant icon in the sidebar. Ask about your data sources, build queries, or create dashboards.'
-            )}
-            state={getStepState(state, 3)}
-            action={
-              getStepState(state, 3) === 'active' ? (
-                <Button size="sm" onClick={() => handleOpenAssistant()} disabled={!assistantAvailable}>
-                  <Trans i18nKey="assistant-onboarding.step3.open">Open Assistant</Trans>
-                </Button>
-              ) : undefined
-            }
-          />
-        </div>
-      </Stack>
-
-      {state === 'connected' && (
-        <TryAskingSection onOpenAssistant={handleOpenAssistant} disabled={!assistantAvailable} />
+    <div className={container}>
+      <SetupCard
+        title={intro?.title ?? t('assistant-onboarding.steps-heading', 'Set up in 3 steps')}
+        description={
+          intro?.description ??
+          t(
+            'assistant-onboarding.steps-description',
+            'Install the plugin, connect this instance to Grafana Cloud, and start asking questions about your data.'
+          )
+        }
+        headingLevel={intro?.headingLevel ?? 'h2'}
+        statuses={statuses}
+        actions={actions}
+      />
+      {setupState === 'connected' && (
+        <TryAskingSection onOpenAssistant={handleOpenAssistant} disabled={!isAssistantAvailable} />
       )}
-
       <ContentSections />
     </div>
   );
 }
 
-const getStyles = (theme: GrafanaTheme2) => ({
-  container: css({
-    containerType: 'inline-size',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: theme.spacing(4),
-    maxWidth: `${theme.breakpoints.values.xl}px`,
-    width: '100%',
-  }),
-  stepsGrid: css({
-    display: 'grid',
-    gap: theme.spacing(2),
-    gridTemplateColumns: '1fr',
-    [`@container (min-width: ${theme.breakpoints.values.md}px)`]: {
-      gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-    },
-  }),
+const container = css({
+  containerType: 'inline-size',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 48,
+  width: '100%',
+  maxWidth: 1200,
+  paddingBottom: 32,
 });

@@ -1,30 +1,36 @@
-import { GlobalCSSVariables } from '../../vendored/tokens';
+import { css, cx } from '@emotion/css';
+import { useId } from 'react';
+
+import { t } from '@grafana/i18n';
+
+import { Button } from '../../kit/button/Button';
+import { color, fade } from '../../kit/foundations';
+import { Glyph } from '../../kit/Glyph';
+import { CardArt } from '../../kit/texture/CardArt';
+import { type Ink, useInk } from '../../kit/theme';
+import { overArt, textRole } from '../../kit/typography';
 import {
   BookOpen,
-  ChevronDown,
+  Download,
   ExternalLink,
-  Icon,
   Newspaper,
   Play,
-  Plus,
-  SendHorizontal,
   SparklesSolid,
-  X,
   type SVGComponent,
 } from '../../vendored/icons';
-import { t, Trans } from '@grafana/i18n';
-import { config } from '@grafana/runtime';
-import { Alert, LinkButton } from '@grafana/ui';
+import { ASSISTANT_PLUGIN_ID } from '../AssistantOnboardingOverview/constants';
 
-import { cssVariables, getStyles } from './AssistantSidebarOnboarding.styles';
-// The styles name design tokens as var(--…), and this plugin runs when the Assistant plugin, which declares them, does not.
-import '../../vendored/tokens/tokens.css';
-
+const ASSISTANT_PLUGIN_URL = `/plugins/${ASSISTANT_PLUGIN_ID}`;
 const ASSISTANT_DOCS_URL = 'https://grafana.com/docs/plugins/grafana-assistant-app/latest/';
-const ASSISTANT_MARKETING_URL = 'https://grafana.com/products/cloud/ai-assistant/';
 const ASSISTANT_BLOG_URL =
   'https://grafana.com/blog/2025/08/14/ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant';
 const ASSISTANT_VIDEO_URL = 'https://www.youtube.com/watch?v=UtZkFYUmjrM';
+
+/** Seeds the card's dots, so the sidebar draws the same art each time it opens. */
+const ART_SEED = 'grafana-assistant-onboarding-sidebar';
+
+/** How far a resource row's hover fill reaches past its content on each side. */
+const HOVER_BLEED = 8;
 
 interface Resource {
   description: string;
@@ -33,8 +39,15 @@ interface Resource {
   title: string;
 }
 
+/**
+ * The Assistant sidebar on an instance without the Assistant plugin. The reader opened it expecting the Assistant, so
+ * it leads with why it isn't here and the step that sets it up, then places to learn more.
+ */
 export function AssistantSidebarOnboarding() {
-  const styles = getStyles();
+  const ink = useInk();
+  const styles = getStyles(ink);
+  const statusHeadingId = useId();
+  const resourcesHeadingId = useId();
   const resources: Resource[] = [
     {
       title: t('assistant-onboarding.sidebar.documentation.title', 'Documentation'),
@@ -46,7 +59,7 @@ export function AssistantSidebarOnboarding() {
       icon: BookOpen,
     },
     {
-      title: t('assistant-onboarding.sidebar.blog.title', 'Blog & use cases'),
+      title: t('assistant-onboarding.sidebar.blog.title', 'Blog and use cases'),
       description: t('assistant-onboarding.sidebar.blog.description', 'Explore real-world examples and best practices'),
       href: ASSISTANT_BLOG_URL,
       icon: Newspaper,
@@ -63,123 +76,160 @@ export function AssistantSidebarOnboarding() {
   ];
 
   return (
-    <>
-      <GlobalCSSVariables variables={cssVariables} defaultColorMode={config.theme2.colors.mode} />
-      <section
-        className={styles.container}
-        aria-label={t('assistant-onboarding.sidebar.label', 'About Grafana Assistant')}
-      >
-        <header className={styles.header}>
-          <div className={styles.titleGroup}>
-            <span className={styles.assistantIcon} aria-hidden="true">
-              <Icon component={SparklesSolid} size="md" isAriaHidden />
-            </span>
-            <h2 className={styles.title}>
-              <Trans i18nKey="assistant-onboarding.sidebar.title">Grafana Assistant</Trans>
-            </h2>
-            <span className={styles.chevron} aria-hidden="true">
-              <Icon component={ChevronDown} size="sm" isAriaHidden />
-            </span>
-          </div>
-          <div className={styles.headerActions} aria-hidden="true">
-            <span className={styles.dotsIcon}>
-              <span />
-              <span />
-              <span />
-            </span>
-            <span className={styles.iconButton}>
-              <Icon component={Plus} size="md" isAriaHidden />
-            </span>
-            <span className={styles.divider} />
-            <span className={styles.iconButton}>
-              <Icon component={X} size="md" isAriaHidden />
-            </span>
-          </div>
-        </header>
+    <section
+      className={styles.container}
+      aria-label={t('assistant-onboarding.sidebar.label', 'About Grafana Assistant')}
+    >
+      <header className={styles.header}>
+        <span className={css({ display: 'flex', color: color(ink.brand) })}>
+          <Glyph icon={SparklesSolid} size={16} color={ink.brand} stroke={0.5} />
+        </span>
+        <h2 className={textRole(ink, 'title')}>{t('assistant-onboarding.sidebar.title', 'Grafana Assistant')}</h2>
+      </header>
 
-        <div className={styles.body}>
-          <nav
-            className={styles.resourceList}
-            aria-label={t('assistant-onboarding.sidebar.resources-label', 'Grafana Assistant resources')}
-          >
+      <div className={styles.body}>
+        <section className={styles.card} aria-labelledby={statusHeadingId}>
+          <CardArt seed={ART_SEED} />
+          <div className={styles.cardContent}>
+            <h3 id={statusHeadingId} className={textRole(ink, 'heading')}>
+              {t('assistant-onboarding.sidebar.status.title', "Assistant isn't set up here yet")}
+            </h3>
+            <p className={cx(textRole(ink, 'supporting'), overArt(ink))}>
+              {t(
+                'assistant-onboarding.sidebar.status.description',
+                'Grafana Assistant helps you investigate issues, write queries, and build dashboards. An administrator installs it and connects it to Grafana Cloud, where you can start for free.'
+              )}
+            </p>
+            <div className={styles.action}>
+              <Button
+                variant="primary"
+                icon={Download}
+                href={ASSISTANT_PLUGIN_URL}
+                label={t('assistant-onboarding.sidebar.install', 'Install Assistant')}
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.resources} aria-labelledby={resourcesHeadingId}>
+          <h3 id={resourcesHeadingId} className={styles.sectionTitle}>
+            {t('assistant-onboarding.sidebar.resources-heading', 'Learn more')}
+          </h3>
+          <ul className={styles.resourceList}>
             {resources.map((resource) => (
-              <a
-                className={styles.resourceLink}
-                href={resource.href}
-                key={resource.title}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span className={styles.resourceIcon} aria-hidden="true">
-                  <Icon component={resource.icon} size="md" isAriaHidden />
-                </span>
-                <span className={styles.resourceCopy}>
-                  <span className={styles.resourceTitle}>{resource.title}</span>
-                  <span className={styles.resourceDescription}>{resource.description}</span>
-                </span>
-                <span className={styles.resourceExternalIcon} aria-hidden="true">
-                  <Icon component={ExternalLink} size="sm" isAriaHidden />
-                </span>
-              </a>
+              <li key={resource.href}>
+                <a className={styles.resourceLink} href={resource.href} rel="noopener noreferrer" target="_blank">
+                  <span className={styles.resourceTile}>
+                    <Glyph icon={resource.icon} size={16} color={ink.icon} />
+                  </span>
+                  <span className={styles.resourceCopy}>
+                    <span className={cx(textRole(ink, 'title'), styles.oneLine)}>{resource.title}</span>
+                    <span className={cx(textRole(ink, 'supporting'), styles.small)}>{resource.description}</span>
+                  </span>
+                  <span className={styles.resourceExternal}>
+                    <Glyph icon={ExternalLink} size={14} color={ink.icon} />
+                  </span>
+                </a>
+              </li>
             ))}
-          </nav>
-
-          <div className={styles.hint}>
-            <div className={styles.hintTitle}>
-              <Trans i18nKey="assistant-onboarding.sidebar.hint.title">Assistant is not enabled here yet.</Trans>
-            </div>
-            <div className={styles.hintDescription}>
-              <Trans i18nKey="assistant-onboarding.sidebar.hint.description">
-                Installation and connection require Grafana administrator permissions.
-              </Trans>
-            </div>
-          </div>
-        </div>
-
-        <footer className={styles.composer}>
-          <Alert
-            title={t('assistant-onboarding.sidebar.footer.title', 'View-only placeholder')}
-            severity="info"
-            bottomSpacing={0}
-            action={
-              <LinkButton href="/plugins/grafana-assistant-app" variant="primary">
-                <Trans i18nKey="assistant-onboarding.sidebar.footer.enable">Install Assistant</Trans>
-              </LinkButton>
-            }
-          >
-            <Trans i18nKey="assistant-onboarding.sidebar.footer.description">
-              This view shows where Assistant will appear. Install Assistant to enable AI-powered help.
-            </Trans>
-          </Alert>
-          <div className={styles.inputFrame} aria-disabled="true">
-            <div className={styles.placeholder}>
-              <Trans i18nKey="assistant-onboarding.sidebar.composer.placeholder">
-                Ask me to do something, use @ to add context
-              </Trans>
-            </div>
-            <div className={styles.inputControls} aria-hidden="true">
-              <span className={styles.inputIcon}>
-                <Icon component={Plus} size="sm" isAriaHidden />
-              </span>
-              <span className={styles.sendButton}>
-                <Icon component={SendHorizontal} size="sm" isAriaHidden />
-              </span>
-            </div>
-          </div>
-          <div className={styles.composerFooter}>
-            <span className={styles.modePill}>
-              <Icon component={SparklesSolid} size="sm" isAriaHidden />
-              <Trans i18nKey="assistant-onboarding.sidebar.mode">Assistant</Trans>
-              <Icon component={ChevronDown} size="xs" isAriaHidden />
-            </span>
-            <span className={styles.footerLinks}>
-              <a href={ASSISTANT_MARKETING_URL} rel="noopener noreferrer" target="_blank">
-                <Trans i18nKey="assistant-onboarding.sidebar.footer.learn-more">Learn more</Trans>
-              </a>
-            </span>
-          </div>
-        </footer>
-      </section>
-    </>
+          </ul>
+        </section>
+      </div>
+    </section>
   );
 }
+
+const getStyles = (ink: Ink) => ({
+  container: css({
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    minBlockSize: '100%',
+    minWidth: 0,
+    WebkitFontSmoothing: 'antialiased',
+    MozOsxFontSmoothing: 'grayscale',
+  }),
+  header: css({
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
+    minHeight: 48,
+    paddingInline: 16,
+    borderBottom: ink.pageDivider,
+  }),
+  body: css({
+    display: 'flex',
+    flex: 1,
+    flexDirection: 'column',
+    gap: 24,
+    minHeight: 0,
+    overflowY: 'auto',
+    padding: 16,
+  }),
+  card: css({
+    position: 'relative',
+    isolation: 'isolate',
+    overflow: 'clip',
+    borderRadius: 16,
+    backgroundColor: color(ink.card),
+    boxShadow: ink.cardShadow,
+  }),
+  cardContent: css({
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 4,
+    padding: 20,
+    paddingBottom: 24,
+  }),
+  action: css({ marginTop: 16 }),
+  resources: css({ display: 'flex', flexDirection: 'column', gap: 4 }),
+  sectionTitle: css({
+    margin: 0,
+    fontSize: 13,
+    lineHeight: '16px',
+    fontWeight: 500,
+    color: color(ink.sectionTitle),
+    paddingBottom: 4,
+  }),
+  resourceList: css({ display: 'flex', flexDirection: 'column', margin: 0, padding: 0, listStyle: 'none' }),
+  resourceLink: css({
+    position: 'relative',
+    isolation: 'isolate',
+    display: 'flex',
+    alignItems: 'center',
+    gap: 12,
+    paddingBlock: 8,
+    textDecoration: 'none',
+    '&::after': {
+      content: '""',
+      position: 'absolute',
+      inset: `0 -${HOVER_BLEED}px`,
+      zIndex: -1,
+      borderRadius: 10,
+      backgroundColor: ink.hover,
+      opacity: 0,
+      pointerEvents: 'none',
+      ...fade('opacity'),
+    },
+    '&:hover': { textDecoration: 'none' },
+    '&:hover::after': { opacity: 1 },
+    '&:focus-visible': { outline: `2px solid ${color(ink.focus)}`, outlineOffset: 2, borderRadius: 4 },
+  }),
+  resourceTile: css({
+    display: 'flex',
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 32,
+    height: 32,
+    borderRadius: 8,
+    backgroundColor: color(ink.card),
+    boxShadow: ink.cardShadow,
+  }),
+  resourceCopy: css({ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }),
+  oneLine: css({ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }),
+  small: css({ fontSize: 13, lineHeight: '20px' }),
+  resourceExternal: css({ display: 'flex', flexShrink: 0 }),
+});
