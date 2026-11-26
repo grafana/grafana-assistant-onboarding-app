@@ -26,7 +26,7 @@ overrides:
   # CVE-2026-59879, CVE-2026-59880: immutable trie overflow / hash-collision DoS (Fixed in 5.1.8 for 5.x).
   "immutable@>=5.0.0 <5.1.8": "5.2.1"
   # CVE-2026-26996, CVE-2026-27903, CVE-2026-27904: minimatch ReDoS
-  "minimatch@>=3.0.0 <3.1.4": "3.1.5"
+  "minimatch@>=3.0.0 <3.1.4": "11.0.9"
   # CVE-2026-118764: minimatch globparts amplification DoS (Fixed in 11.0.1; 7.x-10.x
   # have no patched release). typescript-eslint and test-exclude still declare ^10.
   # They call only minimatch() and Minimatch#match(), which 11 keeps.
