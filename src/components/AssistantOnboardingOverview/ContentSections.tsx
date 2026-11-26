@@ -9,16 +9,9 @@ import { FONT_UI, color } from '../../kit/foundations';
 import { Glyph } from '../../kit/Glyph';
 import { type Ink, useInk } from '../../kit/theme';
 import { emphasis, textRole } from '../../kit/typography';
-import {
-  ChartLine,
-  Check,
-  CodeXml,
-  Compass,
-  LayoutDashboard,
-  Lightbulb,
-  type SVGComponent,
-} from '../../vendored/icons';
+import { ChartLine, CodeXml, Compass, LayoutDashboard, Lightbulb, type SVGComponent } from '../../vendored/icons';
 import { GRAFANA_PRICING_URL } from './constants';
+import { WIDE, columns, spanTwo } from './layout';
 
 /** What the reader might look at before setting up: what the Assistant does, what it costs, needs and reads. */
 export function ContentSections() {
@@ -31,11 +24,14 @@ export function ContentSections() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
   const ink = useInk();
   const headingId = useId();
   return (
-    <section aria-labelledby={headingId} className={css({ display: 'flex', flexDirection: 'column', gap: 12 })}>
+    <section
+      aria-labelledby={headingId}
+      className={cx(css({ display: 'flex', flexDirection: 'column', gap: 12 }), className)}
+    >
       <h2 id={headingId} className={textRole(ink, 'heading')}>
         {title}
       </h2>
@@ -118,10 +114,6 @@ function CapabilitiesSection() {
 function PlanAndRequirements() {
   const ink = useInk();
   const styles = getStyles(ink);
-  const included = [
-    t('assistant-onboarding.included-free.item-team', 'Free access for your team on Grafana Cloud'),
-    t('assistant-onboarding.included-free.item-usage', 'Generous usage for getting started'),
-  ];
   // Short values, since a labeled value is set in the strong value style. What the administrator does is in the steps.
   const requirements = [
     {
@@ -139,24 +131,17 @@ function PlanAndRequirements() {
   ];
 
   return (
-    <div className={styles.twoColumns}>
-      <Section title={t('assistant-onboarding.included-free.heading', 'Included free, no credit card required')}>
+    <div className={styles.planAndRequirements}>
+      <Section
+        className={spanTwo}
+        title={t('assistant-onboarding.included-free.heading', 'Included free, no credit card required')}
+      >
         <p className={styles.prose}>
           {t(
             'assistant-onboarding.included-free.description',
-            'Grafana Assistant is provided through Grafana Cloud, including the free forever plan with generous limits. Connect your OSS instance to a Grafana Cloud account to get started right away.'
+            'Grafana Assistant runs on Grafana Cloud, and the free plan includes it. Connect this instance to a Grafana Cloud account to start using it.'
           )}
         </p>
-        <ul className={styles.checks}>
-          {included.map((item) => (
-            <li key={item} className={styles.check}>
-              <span className={styles.checkIcon}>
-                <Glyph icon={Check} size={16} color={ink.icon} stroke={1.4} />
-              </span>
-              <span className={textRole(ink, 'supporting')}>{item}</span>
-            </li>
-          ))}
-        </ul>
         <div>
           <Button
             size="small"
@@ -219,49 +204,46 @@ function DataAccessSection() {
 
   return (
     <Section title={t('assistant-onboarding.data-access.heading', 'What data does the Assistant access?')}>
-      <p className={styles.prose}>
-        <Trans i18nKey="assistant-onboarding.data-access.intro">
-          The Assistant reads <span className={emphasis(ink)}>metadata and schema only</span>: dashboard names, panel
-          titles, data source types, and metric and label names. It never reads your actual metric data or query
-          results.
-        </Trans>
-      </p>
-      <div className={styles.faqs}>
-        {faqs.map((faq) => (
-          <Disclosure key={faq.question} title={faq.question}>
-            {faq.answer}
-          </Disclosure>
-        ))}
+      <div className={columns}>
+        <div className={spanTwo}>
+          <p className={styles.prose}>
+            <Trans i18nKey="assistant-onboarding.data-access.intro">
+              The Assistant reads <span className={emphasis(ink)}>metadata and schema only</span>: dashboard names,
+              panel titles, data source types, and metric and label names. It never reads your actual metric data or
+              query results.
+            </Trans>
+          </p>
+          <div className={styles.faqs}>
+            {faqs.map((faq) => (
+              <Disclosure key={faq.question} title={faq.question}>
+                {faq.answer}
+              </Disclosure>
+            ))}
+          </div>
+        </div>
       </div>
     </Section>
   );
 }
 
 const getStyles = (ink: Ink) => ({
-  capabilities: css({
-    display: 'grid',
-    gap: '20px 32px',
-    gridTemplateColumns: '1fr',
-    margin: 0,
-    padding: 0,
-    listStyle: 'none',
-    '@container (min-width: 560px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
-    '@container (min-width: 960px)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
-  }),
-  capability: css({ display: 'flex', gap: 12 }),
-  // Centers the glyph on the title's 22px line, not on the title and description together.
+  capabilities: cx(
+    columns,
+    css({
+      rowGap: 20,
+      margin: 0,
+      padding: 0,
+      listStyle: 'none',
+      '@container (min-width: 560px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' },
+      [WIDE]: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+    })
+  ),
+  // The glyph starts on the column's text edge, like the step text above it, centered on the title's 22px line.
+  capability: css({ display: 'flex', gap: 12, minWidth: 0 }),
   capabilityIcon: css({ display: 'flex', alignItems: 'center', height: 22, flexShrink: 0 }),
   capabilityText: css({ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }),
-  twoColumns: css({
-    display: 'grid',
-    gap: 40,
-    gridTemplateColumns: '1fr',
-    '@container (min-width: 720px)': { gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 48 },
-  }),
+  planAndRequirements: cx(columns, css({ rowGap: 40 })),
   prose: cx(textRole(ink, 'supporting'), css({ maxWidth: '68ch' })),
-  checks: css({ display: 'flex', flexDirection: 'column', gap: 6, margin: 0, padding: 0, listStyle: 'none' }),
-  check: css({ display: 'flex', gap: 8 }),
-  checkIcon: css({ display: 'flex', alignItems: 'center', height: 22, flexShrink: 0 }),
   fields: css({
     display: 'grid',
     gridTemplateColumns: 'max-content minmax(0, 1fr)',
@@ -280,6 +262,6 @@ const getStyles = (ink: Ink) => ({
     fontWeight: 500,
     color: color(ink.title),
   }),
-  // The questions keep to the reading width, so each chevron stays near its question.
-  faqs: css({ display: 'flex', flexDirection: 'column', maxWidth: 760, marginTop: 4 }),
+  // The questions take two step columns, so each chevron stays near its question.
+  faqs: css({ display: 'flex', flexDirection: 'column', marginTop: 16 }),
 });

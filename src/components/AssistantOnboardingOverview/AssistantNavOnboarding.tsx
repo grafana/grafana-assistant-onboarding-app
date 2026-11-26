@@ -15,7 +15,7 @@ export function AssistantNavOnboarding(props: AssistantOverviewProps) {
           title: t('assistant-onboarding.nav.heading', 'Meet Grafana Assistant'),
           description: t(
             'assistant-onboarding.nav.description',
-            'Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate your OSS Grafana instance.'
+            'Ask questions in plain language to investigate issues, write queries, build dashboards, and find your way around this Grafana instance.'
           ),
           headingLevel: 'h1',
         }}

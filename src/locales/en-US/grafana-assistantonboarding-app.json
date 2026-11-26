@@ -26,14 +26,12 @@
       "intro": "The Assistant reads <1>metadata and schema only</1>: dashboard names, panel titles, data source types, and metric and label names. It never reads your actual metric data or query results."
     },
     "included-free": {
-      "description": "Grafana Assistant is provided through Grafana Cloud, including the free forever plan with generous limits. Connect your OSS instance to a Grafana Cloud account to get started right away.",
+      "description": "Grafana Assistant runs on Grafana Cloud, and the free plan includes it. Connect this instance to a Grafana Cloud account to start using it.",
       "heading": "Included free, no credit card required",
-      "item-team": "Free access for your team on Grafana Cloud",
-      "item-usage": "Generous usage for getting started",
       "pricing": "View pricing plans"
     },
     "nav": {
-      "description": "Use AI-powered assistance to investigate issues, query telemetry, build dashboards, and navigate your OSS Grafana instance.",
+      "description": "Ask questions in plain language to investigate issues, write queries, build dashboards, and find your way around this Grafana instance.",
       "heading": "Meet Grafana Assistant"
     },
     "requirements": {
@@ -77,14 +75,14 @@
     "step1": {
       "description": "Click <1>Install</1> to add the Grafana Assistant plugin to your instance.",
       "description-done": "The Grafana Assistant plugin is installed.",
-      "description-no-permission": "An administrator needs to install this plugin.",
+      "description-no-permission": "Ask an administrator to install the Grafana Assistant plugin.",
       "install": "Install",
       "installing": "Installing…",
       "title": "Install the plugin"
     },
     "step2": {
       "connect": "Connect to Grafana Cloud",
-      "description": "Sign in or create a free Grafana Cloud account to enable AI-powered assistance.",
+      "description": "Sign in to Grafana Cloud, or create a free account, and connect this instance.",
       "description-checking": "Checking whether this instance is connected…",
       "description-done": "This instance is connected to Grafana Cloud.",
       "title": "Connect to Grafana Cloud"
