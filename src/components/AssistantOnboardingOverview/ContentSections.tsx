@@ -122,17 +122,15 @@ function PlanAndRequirements() {
     t('assistant-onboarding.included-free.item-team', 'Free access for your team on Grafana Cloud'),
     t('assistant-onboarding.included-free.item-usage', 'Generous usage for getting started'),
   ];
+  // Short values, since a labeled value is set in the strong value style. What the administrator does is in the steps.
   const requirements = [
     {
       label: t('assistant-onboarding.requirements.access-label', 'Access'),
-      value: t(
-        'assistant-onboarding.requirements.access',
-        'An organization administrator installs the plugin and connects it to Grafana Cloud'
-      ),
+      value: t('assistant-onboarding.requirements.access', 'Organization administrator'),
     },
     {
       label: t('assistant-onboarding.requirements.account-label', 'Account'),
-      value: t('assistant-onboarding.requirements.account', 'A Grafana Cloud account, on any plan including Free'),
+      value: t('assistant-onboarding.requirements.account', 'Grafana Cloud, including the free plan'),
     },
     {
       label: t('assistant-onboarding.requirements.version-label', 'Grafana'),

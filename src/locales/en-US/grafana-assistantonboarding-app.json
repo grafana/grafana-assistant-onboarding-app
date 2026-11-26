@@ -37,9 +37,9 @@
       "heading": "Meet Grafana Assistant"
     },
     "requirements": {
-      "access": "An organization administrator installs the plugin and connects it to Grafana Cloud",
+      "access": "Organization administrator",
       "access-label": "Access",
-      "account": "A Grafana Cloud account, on any plan including Free",
+      "account": "Grafana Cloud, including the free plan",
       "account-label": "Account",
       "heading": "Requirements",
       "version": "13.0.0 or later",
