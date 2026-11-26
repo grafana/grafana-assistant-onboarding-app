@@ -3,11 +3,12 @@ import { type ReactNode, useId } from 'react';
 
 import { t, Trans } from '@grafana/i18n';
 
-import { color } from '../../kit/foundations';
+import { FONT_UI, color } from '../../kit/foundations';
 import { Badge, BadgeSeparator } from '../../kit/state/Badge';
 import { CardArt } from '../../kit/texture/CardArt';
 import { type Ink, useInk } from '../../kit/theme';
 import { emphasis, overArt, textRole } from '../../kit/typography';
+import { INSET, WIDE } from './layout';
 import { STEP_ORDER, type StepId, type StepStatus } from './setupState';
 
 /** Seeds the card's dots, so the setup card draws the same art wherever it appears. */
@@ -46,13 +47,12 @@ export function SetupCard({ title, headingLevel: Heading, description, statuses,
           {STEP_ORDER.map((step, index) => (
             <li key={step} className={styles.step}>
               <div className={styles.badges}>
-                <Badge
-                  tone="quiet"
-                  label={t('assistant-onboarding.step.position', 'Step {{current}} of {{total}}', {
+                <span className={styles.position}>
+                  {t('assistant-onboarding.step.position', 'Step {{current}} of {{total}}', {
                     current: index + 1,
                     total: STEP_ORDER.length,
                   })}
-                />
+                </span>
                 <StatusBadge status={statuses[step]} />
               </div>
               <h3 className={textRole(ink, 'title')}>{stepTitle(step)}</h3>
@@ -131,7 +131,10 @@ function StepDescription({ step, status, ink }: { step: StepId; status: StepStat
   switch (step) {
     case 'install':
       return status === 'needsAdmin' ? (
-        t('assistant-onboarding.step1.description-no-permission', 'An administrator needs to install this plugin.')
+        t(
+          'assistant-onboarding.step1.description-no-permission',
+          'Ask an administrator to install the Grafana Assistant plugin.'
+        )
       ) : (
         <Trans i18nKey="assistant-onboarding.step1.description">
           Click <span className={strong}>Install</span> to add the Grafana Assistant plugin to your instance.
@@ -142,7 +145,7 @@ function StepDescription({ step, status, ink }: { step: StepId; status: StepStat
         ? t('assistant-onboarding.step2.description-checking', 'Checking whether this instance is connected…')
         : t(
             'assistant-onboarding.step2.description',
-            'Sign in or create a free Grafana Cloud account to enable AI-powered assistance.'
+            'Sign in to Grafana Cloud, or create a free account, and connect this instance.'
           );
     case 'converse':
       return (
@@ -171,7 +174,7 @@ const getStyles = (ink: Ink) => ({
     display: 'flex',
     flexDirection: 'column',
     gap: 4,
-    padding: '24px 24px 20px',
+    padding: `${INSET}px ${INSET}px 20px`,
   }),
   lead: css({ maxWidth: '68ch' }),
   steps: css({
@@ -181,19 +184,30 @@ const getStyles = (ink: Ink) => ({
     padding: 0,
     listStyle: 'none',
     borderTop: ink.cardDivider,
-    '@container (min-width: 720px)': { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
+    [WIDE]: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
   }),
   step: css({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'flex-start',
     gap: 4,
-    padding: 24,
+    padding: INSET,
     '& + &': {
       borderTop: ink.cardDivider,
-      '@container (min-width: 720px)': { borderTop: 'none', borderLeft: ink.cardDivider },
+      // The divider takes 1px of the inset, so the text stays on the page's columns.
+      [WIDE]: { borderTop: 'none', borderLeft: ink.cardDivider, paddingLeft: INSET - 1 },
     },
   }),
-  badges: css({ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }),
+  // Keeps the row at a badge's height, so the titles line up whether or not a step has a status.
+  badges: css({ display: 'flex', alignItems: 'center', gap: 8, minHeight: 22, marginBottom: 8 }),
+  // The position is a fact, not a state, so it's plain text rather than a badge.
+  position: css({
+    fontFamily: FONT_UI,
+    fontSize: 13,
+    lineHeight: '22px',
+    fontWeight: 500,
+    fontVariantNumeric: 'tabular-nums',
+    color: color(ink.supportingOverArt),
+  }),
   action: css({ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }),
 });

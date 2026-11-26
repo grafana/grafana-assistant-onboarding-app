@@ -16,6 +16,7 @@ import {
   type AssistantOverviewProps,
 } from './constants';
 import { SetupCard } from './SetupCard';
+import { INSET } from './layout';
 import { getSetupState, getStepStatuses, type StepId } from './setupState';
 import { TryAskingSection } from './TryAskingSection';
 
@@ -97,10 +98,12 @@ export function AssistantOnboardingOverview({ intro, ...props }: OnboardingConte
         statuses={statuses}
         actions={actions}
       />
-      {setupState === 'connected' && (
-        <TryAskingSection onOpenAssistant={handleOpenAssistant} disabled={!isAssistantAvailable} />
-      )}
-      <ContentSections />
+      <div className={sections}>
+        {setupState === 'connected' && (
+          <TryAskingSection onOpenAssistant={handleOpenAssistant} disabled={!isAssistantAvailable} />
+        )}
+        <ContentSections />
+      </div>
     </div>
   );
 }
@@ -114,3 +117,6 @@ const container = css({
   maxWidth: 1200,
   paddingBottom: 32,
 });
+
+// The sections under the setup card start their text where the card's text starts.
+const sections = css({ display: 'flex', flexDirection: 'column', gap: 48, paddingInline: INSET });

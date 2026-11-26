@@ -108,7 +108,7 @@ describe('AssistantOnboardingOverview', () => {
 
     const install = getStep('Install the plugin');
     expect(install.getByText('Needs an admin')).toBeInTheDocument();
-    expect(install.getByText('An administrator needs to install this plugin.')).toBeInTheDocument();
+    expect(install.getByText('Ask an administrator to install the Grafana Assistant plugin.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Install' })).not.toBeInTheDocument();
   });
 
