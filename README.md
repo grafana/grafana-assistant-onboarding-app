@@ -24,6 +24,8 @@ docker compose up
 
 You're signed in as an anonymous admin, and Grafana doesn't preinstall any other plugins. Keep `pnpm run dev` running to rebuild the plugin as you change it, and reload the page to see the changes. To run another Grafana version, set `GRAFANA_VERSION` to its image tag, and set `GRAFANA_IMAGE` to use another image, for example, `grafana/grafana-enterprise`.
 
+With [mise](https://mise.jdx.dev), `mise run start` does both in one terminal: it builds the plugin, then runs the watcher and Grafana together, and Ctrl+C stops both. Run `mise trust` once to allow the repository's `mise.toml`. `mise tasks` lists the separate steps.
+
 ## Develop
 
 Install the Node version in `.nvmrc` and enable Corepack, so `pnpm` matches the version in `package.json`.
