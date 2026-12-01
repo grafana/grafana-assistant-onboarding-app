@@ -173,7 +173,7 @@ function DataAccessSection() {
       question: t('assistant-onboarding.data-access.faq-third-parties-q', 'Is my data sent to third parties?'),
       answer: t(
         'assistant-onboarding.data-access.faq-third-parties-a',
-        'No. Queries are processed by Grafana Labs infrastructure. All communication is encrypted in transit.'
+        "Only to the model provider. Requests go to Anthropic's Claude models through Anthropic, Google Vertex AI, or Amazon Bedrock, with zero retention, and are never used to train models. All communication is encrypted in transit."
       ),
     },
     {
@@ -208,9 +208,9 @@ function DataAccessSection() {
         <div className={spanTwo}>
           <p className={styles.prose}>
             <Trans i18nKey="assistant-onboarding.data-access.intro">
-              The Assistant reads <span className={emphasis(ink)}>metadata and schema only</span>: dashboard names,
-              panel titles, data source types, and metric and label names. It never reads your actual metric data or
-              query results.
+              The Assistant reads <span className={emphasis(ink)}>only what you already have access to</span>:
+              dashboards, data sources, and the results of the queries it runs for you. It sends the language model only
+              the context each request needs.
             </Trans>
           </p>
           <div className={styles.faqs}>
