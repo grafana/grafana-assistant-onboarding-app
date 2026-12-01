@@ -20,10 +20,10 @@
       "faq-rbac-q": "Does this work with RBAC?",
       "faq-self-managed-a": "Yes. That's what this setup is for. Grafana Assistant is provided through Grafana Cloud and connects to your own instance.",
       "faq-self-managed-q": "Is this available for self-managed Grafana OSS?",
-      "faq-third-parties-a": "No. Queries are processed by Grafana Labs infrastructure. All communication is encrypted in transit.",
+      "faq-third-parties-a": "Only to the model provider. Requests go to Anthropic's Claude models through Anthropic, Google Vertex AI, or Amazon Bedrock, with zero retention, and are never used to train models. All communication is encrypted in transit.",
       "faq-third-parties-q": "Is my data sent to third parties?",
       "heading": "What data does the Assistant access?",
-      "intro": "The Assistant reads <1>metadata and schema only</1>: dashboard names, panel titles, data source types, and metric and label names. It never reads your actual metric data or query results."
+      "intro": "The Assistant reads <1>only what you already have access to</1>: dashboards, data sources, and the results of the queries it runs for you. It sends the language model only the context each request needs."
     },
     "included-free": {
       "description": "Grafana Assistant runs on Grafana Cloud, and the free plan includes it. Connect this instance to a Grafana Cloud account to start using it.",
