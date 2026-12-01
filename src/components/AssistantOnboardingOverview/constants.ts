@@ -7,6 +7,8 @@ export const ASSISTANT_ONBOARDING_OVERVIEW_EXTENSION_POINT_ID = 'grafana/assista
 export const ASSISTANT_CONNECTION_URL = `/plugins/${ASSISTANT_PLUGIN_ID}?page=connection`;
 export const ASSISTANT_ONBOARDING_PAGE_EXTENSION_POINT_ID = 'grafana/assistant-onboarding/page/v1';
 export const GRAFANA_PRICING_URL = 'https://grafana.com/pricing/';
+export const ASSISTANT_PRIVACY_DOCS_URL =
+  'https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/privacy-and-security/privacy/';
 
 export interface AssistantOverviewProps {
   isInstalled: boolean;

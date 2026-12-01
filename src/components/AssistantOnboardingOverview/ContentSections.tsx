@@ -10,7 +10,7 @@ import { Glyph } from '../../kit/Glyph';
 import { type Ink, useInk } from '../../kit/theme';
 import { emphasis, textRole } from '../../kit/typography';
 import { ChartLine, CodeXml, Compass, LayoutDashboard, Lightbulb, type SVGComponent } from '../../vendored/icons';
-import { GRAFANA_PRICING_URL } from './constants';
+import { ASSISTANT_PRIVACY_DOCS_URL, GRAFANA_PRICING_URL } from './constants';
 import { WIDE, columns, spanTwo } from './layout';
 
 /** What the reader might look at before setting up: what the Assistant does, what it costs, needs and reads. */
@@ -220,6 +220,14 @@ function DataAccessSection() {
               </Disclosure>
             ))}
           </div>
+          <div className={styles.docsLink}>
+            <Button
+              size="small"
+              href={ASSISTANT_PRIVACY_DOCS_URL}
+              isExternal
+              label={t('assistant-onboarding.data-access.privacy-docs', 'Read about privacy and security')}
+            />
+          </div>
         </div>
       </div>
     </Section>
@@ -264,4 +272,5 @@ const getStyles = (ink: Ink) => ({
   }),
   // The questions take two step columns, so each chevron stays near its question.
   faqs: css({ display: 'flex', flexDirection: 'column', marginTop: 16 }),
+  docsLink: css({ marginTop: 16 }),
 });
