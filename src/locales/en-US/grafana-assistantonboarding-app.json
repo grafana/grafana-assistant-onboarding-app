@@ -23,7 +23,8 @@
       "faq-third-parties-a": "Only to the model provider. Requests go to Anthropic's Claude models through Anthropic, Google Vertex AI, or Amazon Bedrock, with zero retention, and are never used to train models. All communication is encrypted in transit.",
       "faq-third-parties-q": "Is my data sent to third parties?",
       "heading": "What data does the Assistant access?",
-      "intro": "The Assistant reads <1>only what you already have access to</1>: dashboards, data sources, and the results of the queries it runs for you. It sends the language model only the context each request needs."
+      "intro": "The Assistant reads <1>only what you already have access to</1>: dashboards, data sources, and the results of the queries it runs for you. It sends the language model only the context each request needs.",
+      "privacy-docs": "Read about privacy and security"
     },
     "included-free": {
       "description": "Grafana Assistant runs on Grafana Cloud, and the free plan includes it. Connect this instance to a Grafana Cloud account to start using it.",
