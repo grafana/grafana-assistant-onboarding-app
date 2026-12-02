@@ -45,6 +45,8 @@ The UI is built from `src/kit`, a slice of the Grafana Assistant's design kit. I
 
 The `Plugins - CD` workflow publishes the plugin to the Grafana plugin catalog. It runs by hand, from `main`, for the `dev`, `ops` or `prod` environment. Bump `version` in `package.json` first: the catalog only accepts a version higher than the last one published.
 
+To release, bump the version, add a section for it at the top of [CHANGELOG.md](CHANGELOG.md), merge, and run the workflow for `prod`. A `prod` run publishes the build to the dev, ops and prod catalogs, then tags the commit as `v<version>` and creates a GitHub release with the plugin ZIP and that changelog section. If the dev or ops catalog already has the version, that catalog keeps its earlier build, so don't release a version that went to dev for testing.
+
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE). Most icons in `src/vendored/icons` derive from Lucide; refer to [NOTICE](NOTICE).

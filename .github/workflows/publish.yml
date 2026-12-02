@@ -37,7 +37,9 @@ jobs:
     with:
       branch: ${{ github.event.inputs.branch }}
       environment: ${{ github.event.inputs.environment }}
-      prod-targets-all: false
+
+      # A prod run publishes the same build to the dev, ops and prod catalogs.
+      prod-targets-all: true
 
       # Only main or a version tag may go to prod.
       # Anchored: the upstream default `main` is unanchored and matches any ref containing it.
@@ -55,5 +57,6 @@ jobs:
       # Keep the preinstalled plugin out of the public catalog while allowing provisioning.
       publish-to-catalog-as-pending: true
 
-      # The repository keeps no changelog yet, so a release would have no notes.
-      disable-github-release: true
+      # After publishing, a prod run tags the commit as v<version> and creates a GitHub
+      # release with the plugin ZIP and the top section of CHANGELOG.md as its notes.
+      github-draft-release: false
