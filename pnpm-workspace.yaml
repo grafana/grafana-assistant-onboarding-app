@@ -44,7 +44,7 @@ overrides:
   # GHSA-7fh5-64p2-3v2j: postcss CSS stringify XSS via unescaped </style> (Fixed in 8.5.10).
   "postcss@<8.5.10": "8.5.33"
   # GHSA-4x5r-pxfx-6jf8: @babel/core vuln (patched >=7.29.1; pinned to latest 7.x, 7.29.7).
-  "@babel/core@<7.29.1": "7.29.13"
+  "@babel/core@<7.29.1": "7.29.16"
   # GHSA-h67p-54hq-rp68, CVE-2026-59870, CVE-2026-84375: js-yaml prototype pollution and
   # quadratic CPU in !!omap resolution (Fixed in 3.15.2). 3.x comes in through Jest's
   # babel-plugin-istanbul.
