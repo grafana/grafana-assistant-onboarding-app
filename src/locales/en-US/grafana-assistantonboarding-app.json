@@ -54,10 +54,13 @@
         "title": "Documentation"
       },
       "install": "Install Assistant",
+      "install-guide": "Installation guide",
       "label": "About Grafana Assistant",
       "resources-heading": "Learn more",
       "status": {
         "description": "Grafana Assistant helps you investigate issues, write queries, and build dashboards. An administrator installs it and connects it to Grafana Cloud, where you can start for free.",
+        "description-no-catalog": "Grafana Assistant helps you investigate issues, write queries, and build dashboards. This instance can't install plugins from the plugin catalog, so install it on the Grafana server, then connect it to Grafana Cloud.",
+        "description-no-permission": "Grafana Assistant helps you investigate issues, write queries, and build dashboards. Ask an administrator to install it and connect it to Grafana Cloud, where you can start for free.",
         "title": "Assistant isn't set up here yet"
       },
       "title": "Grafana Assistant",

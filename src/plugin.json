@@ -3,7 +3,6 @@
   "type": "app",
   "name": "Grafana Assistant Onboarding",
   "id": "grafana-assistantonboarding-app",
-  "preload": true,
   "autoEnabled": true,
   "info": {
     "keywords": ["app", "assistant", "ai", "onboarding"],
