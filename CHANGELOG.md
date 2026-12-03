@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.21
+
+- The plugin is published to the catalog as active instead of pending, so it's listed in the plugin catalog. Version 2.1.20 was published as pending, which hid it from the catalog but left it available for provisioning.
+- Updated `@grafana/assistant` to 0.1.36.
+
 ## 2.1.20
 
 The first release in the ops and prod catalogs. Version 2.1.19 was only published to the dev catalog, for testing.
