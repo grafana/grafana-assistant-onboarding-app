@@ -19,8 +19,10 @@ import {
   type SVGComponent,
 } from '../../vendored/icons';
 import { ASSISTANT_PLUGIN_ID } from '../AssistantOnboardingOverview/constants';
+import { type InstallAvailability, useInstallAvailability } from './installAvailability';
 
 const ASSISTANT_PLUGIN_URL = `/plugins/${ASSISTANT_PLUGIN_ID}`;
+const ASSISTANT_INSTALL_GUIDE_URL = `https://grafana.com/grafana/plugins/${ASSISTANT_PLUGIN_ID}/installation/`;
 const ASSISTANT_DOCS_URL = 'https://grafana.com/docs/plugins/grafana-assistant-app/latest/';
 const ASSISTANT_BLOG_URL =
   'https://grafana.com/blog/2025/08/14/ai-for-grafana-onboarding-get-your-teams-started-quicker-with-grafana-assistant';
@@ -48,6 +50,7 @@ export function AssistantSidebarOnboarding() {
   const styles = getStyles(ink);
   const statusHeadingId = useId();
   const resourcesHeadingId = useId();
+  const availability = useInstallAvailability();
   const resources: Resource[] = [
     {
       title: t('assistant-onboarding.sidebar.documentation.title', 'Documentation'),
@@ -95,19 +98,29 @@ export function AssistantSidebarOnboarding() {
               {t('assistant-onboarding.sidebar.status.title', "Assistant isn't set up here yet")}
             </h3>
             <p className={cx(textRole(ink, 'supporting'), overArt(ink))}>
-              {t(
-                'assistant-onboarding.sidebar.status.description',
-                'Grafana Assistant helps you investigate issues, write queries, and build dashboards. An administrator installs it and connects it to Grafana Cloud, where you can start for free.'
-              )}
+              <StatusDescription availability={availability} />
             </p>
-            <div className={styles.action}>
-              <Button
-                variant="primary"
-                icon={Download}
-                href={ASSISTANT_PLUGIN_URL}
-                label={t('assistant-onboarding.sidebar.install', 'Install Assistant')}
-              />
-            </div>
+            {availability === 'available' && (
+              <div className={styles.action}>
+                <Button
+                  variant="primary"
+                  icon={Download}
+                  href={ASSISTANT_PLUGIN_URL}
+                  label={t('assistant-onboarding.sidebar.install', 'Install Assistant')}
+                />
+              </div>
+            )}
+            {availability === 'unavailable' && (
+              <div className={styles.action}>
+                <Button
+                  variant="primary"
+                  icon={BookOpen}
+                  href={ASSISTANT_INSTALL_GUIDE_URL}
+                  isExternal
+                  label={t('assistant-onboarding.sidebar.install-guide', 'Installation guide')}
+                />
+              </div>
+            )}
           </div>
         </section>
 
@@ -137,6 +150,30 @@ export function AssistantSidebarOnboarding() {
       </div>
     </section>
   );
+}
+
+/**
+ * What the Assistant is and who sets it up, worded for what the reader can do here: install it from the catalog, ask
+ * an administrator, or install it on the server because this instance can't install from the catalog.
+ */
+function StatusDescription({ availability }: { availability: InstallAvailability }) {
+  switch (availability) {
+    case 'available':
+      return t(
+        'assistant-onboarding.sidebar.status.description',
+        'Grafana Assistant helps you investigate issues, write queries, and build dashboards. An administrator installs it and connects it to Grafana Cloud, where you can start for free.'
+      );
+    case 'needsAdmin':
+      return t(
+        'assistant-onboarding.sidebar.status.description-no-permission',
+        'Grafana Assistant helps you investigate issues, write queries, and build dashboards. Ask an administrator to install it and connect it to Grafana Cloud, where you can start for free.'
+      );
+    case 'unavailable':
+      return t(
+        'assistant-onboarding.sidebar.status.description-no-catalog',
+        "Grafana Assistant helps you investigate issues, write queries, and build dashboards. This instance can't install plugins from the plugin catalog, so install it on the Grafana server, then connect it to Grafana Cloud."
+      );
+  }
 }
 
 const getStyles = (ink: Ink) => ({
