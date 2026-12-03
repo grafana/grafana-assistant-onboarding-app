@@ -54,8 +54,8 @@ jobs:
       # Preinstalled with Grafana OSS/Enterprise, so it must be visible on-prem (not Cloud-only).
       scopes: universal
 
-      # Keep the preinstalled plugin out of the public catalog while allowing provisioning.
-      publish-to-catalog-as-pending: true
+      # Publish as active (the upstream default), not pending, so the plugin is listed in the catalog.
+      publish-to-catalog-as-pending: false
 
       # After publishing, a prod run tags the commit as v<version> and creates a GitHub
       # release with the plugin ZIP and the top section of CHANGELOG.md as its notes.
