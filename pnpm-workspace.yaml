@@ -81,4 +81,4 @@ overrides:
   "semver@6.3.1": "7.8.6"
   # undici-types 6.21.0 (pulled by @types/node@20.19.x) lost provenance that
   # earlier 6.19.2 had; 6.28.0 restored attestation.
-  "undici-types@6.21.0": "6.29.1"
+  "undici-types@6.21.0": "6.29.2"
