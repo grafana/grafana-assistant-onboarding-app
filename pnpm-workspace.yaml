@@ -34,7 +34,7 @@ overrides:
   # CVE-2026-118773: glob AbortSignal cancellation bypass (Fixed in 14.0.2; 9.x-13.x have
   # no patched release). jest 30 and test-exclude still declare ^13 / ^10. They call only
   # glob.sync(), which 14 keeps; 14 also needs minimatch 11.
-  "glob@>=9.0.0 <14.0.2": "14.0.6"
+  "glob@>=9.0.0 <14.0.2": "15.0.2"
   # GHSA-5c6j-r48x-rmvq: serialize-javascript RCE via RegExp.flags (Fixed in 7.0.3)
   "serialize-javascript@<7.0.3": "7.1.4"
   # CVE-2026-4800: lodash code injection via _template imports key names (Fixed in 4.18.0)
