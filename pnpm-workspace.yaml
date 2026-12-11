@@ -82,3 +82,7 @@ overrides:
   # undici-types 6.21.0 (pulled by @types/node@20.19.x) lost provenance that
   # earlier 6.19.2 had; 6.28.0 restored attestation.
   "undici-types@6.21.0": "6.29.1"
+  "cross-spawn@<7.1.1": "7.1.1"
+  "minimatch@>=11.0.6 <11.0.10": "11.0.10"
+  "websocket-driver@<0.8.3": "0.8.3"
+  "i18next-pseudo>i18next": "26.7.2"
